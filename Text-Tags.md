@@ -1,9 +1,41 @@
-Text Tags can be applied to any Glyph and are stored in the '**tag**' table.  The node '**table_id**' and '**record_id**' foreign keys are used to match the tag to the node (when loading tables).
+### Return to [User-Commands](User-Commands#Text-Tags)
 
-You can enter tags using the '**Text Tag**' tool and save then with the scene to the '**tag**' table.
+***
 
-- **I** (i key) - Will toggle the tag display mode (showing the **record_id** if no tag is assigned to the node).
-- **Alt+I** - Will select the '**Text Tag**' tool and open the **Tag Console** to enter a tag. You can use a pointer device ([mouse, trackpad, touchscreen,](User-Commands#mouse) [zSpace Stylus](zSpace), etc.) to edit a glyphs tag.
+- **Text Tags** can be applied to any Glyph and are stored in the '**tag**' table.
+- Tags can be a URL (HTML syntax) to a website or local file (including apps).
+- The '**table_id**' and '**record_id**' (foreign key pair) are used to match the tag to the node.
+  - Multiple nodes can share a single tag.
+
+***
+
+The '**Text Tag**' tool lets you manually create and modify tags:
+
+- **T** - Toggles the **Tag Tool** ON/OFF.
+  - **Enter** - switches between **Tag Edit** and **Tag Style**:
+    - **Tag Edit** mode modifies the text.
+      - Press **Enter** or **Esc** to return to **Tag Style** mode.
+    - **Tag Style** keys:
+      - Can select tags as usual with keyboard keys and/or mouse.
+      - **H** - toggles hide/unhide.
+        - **Alt+H** - hide all text tags.
+      - **F** - changes the font type (**Shift+F** for previous).
+      - **Z** - scales the tag size up (**Shift+Z** scales down).
+      - **B** - changes the tag box style (outline or node color text).
+- Camera mode (**C** key) controls scene wide tag view behavior:
+  - **Z** - scales display size of all tags.
+  - **Alt+Z** - changes all (visible) tags view mode, as follows:
+    - **Hide All** mode '0' (does not change individual tag hide states).
+    - **Fixed Size** mode '1' (akin to original behavior).
+    - **Glyph Scale** mode '2' scale is directly proportional to the node view size.
+    - **Distance Scale** mode '3' scales, but closer is proportionally smaller.
+  - Camera tag view settings are unique to each camera.
+  - Camera settings do NOT affect the tag settings.
+
+- You can use a pointer device ([mouse, trackpad, touchscreen,](User-Commands#mouse) [zSpace Stylus](zSpace), etc.) to edit a glyphs tag.
+
+***
+
 - **U** - Opens the OS internet browser to the tag specific page **OR** opens local file:
   - Local files are opened using the default OS app (using the OS command line 'start [URL/filepath]').
   - URL's are opened by the default OS browser (using the default URL path with record_id or a custom URL).
@@ -19,7 +51,7 @@ You can enter tags using the '**Text Tag**' tool and save then with the scene to
   - `<a href="User/images/_Global_/map00001.jpg">map00001.jpg</a>`
 - Command line arguments require the app to have additional quotes:
   - `<a href=""GaiaViz.exe" -f User/proto/proto-Example_npe.bat">Load proto-Example dataset</a>`
-    - *Note the extra set of double quotes around 'GaiaViz.exe' is required.
+    - Extra set of double quotes around 'GaiaViz.exe' is MSW syntax (and required).
 
 #### All other tags (that are **NOT** formatted as a filepath nor URL):
 - Will open in the browser with the default '**np_browser**' path defined in the '**globals**' table with the '**record_id**' appended, (allows for full record retrieval using a database driven website), ie:
