@@ -1,4 +1,4 @@
-### Return to [User-Commands](User-Commands#Text-Tags)
+### Return to [User-Commands](User-Commands#text-tag-console)
 
 ***
 
