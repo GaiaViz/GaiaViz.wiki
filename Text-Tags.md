@@ -2,10 +2,20 @@
 
 ***
 
-- **Text Tags** can be applied to any Glyph and are stored in the '**tag**' table.
-- Tags can be a URL (HTML syntax) to a website or local file (including apps).
+- Tags are defined both in the 'np_tag' and 'np_node' tables:
+  - 'np_tag' table stores the tags text in UTF8 format.
+    - Partial multi-language support.
+  - 'np_node' table specifies the tag style (font, size, color, etc.). 
+ 
 - The '**table_id**' and '**record_id**' (foreign key pair) are used to match the tag to the node.
   - Multiple nodes can share a single tag.
+
+- 'U' key opens an the external data source (optionally) specified by the tag:
+  - Custom URL
+  - Local file opened by the default OS handler (app specified by mime type).
+  - Local app with optional command line arguments.
+  - URL with 'record_id' appended as a parameter.
+  -
 
 ***
 
@@ -52,6 +62,8 @@ The '**Text Tag**' tool lets you manually create and modify tags:
 - Command line arguments require the app to have additional quotes:
   - `<a href=""GaiaViz.exe" -f User/proto/proto-Example_npe.bat">Load proto-Example dataset</a>`
     - Extra set of double quotes around 'GaiaViz.exe' is MSW syntax (and required).
+
+Also see: [Native Tables - CSV Conventions](Native-Tables#csv-conventions)
 
 #### All other tags (that are **NOT** formatted as a filepath nor URL):
 - Will open in the browser with the default '**np_browser**' path defined in the '**globals**' table with the '**record_id**' appended, (allows for full record retrieval using a database driven website), ie:
