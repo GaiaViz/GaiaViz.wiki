@@ -1,5 +1,3 @@
-We use **CSV** (Comma Separated Values) files to load and save our datascapes. You can create and edit these files using a spreadsheet program (such as LibreOffice), database (MySQL, PostgreSQL...) or programatically (eg. Python).
-
 There is NO SUCH THING as a 'standard CSV' file. So we define our CSV conventions based on experience!
 
 ----
@@ -8,6 +6,8 @@ There is NO SUCH THING as a 'standard CSV' file. So we define our CSV convention
 ![CSV_raw-text.png](https://gaiaviz.com/download/docs/images/wiki/CSV_raw-text.png)
 
 HINT: Verify the **raw text formatting** with a text editor such as '**notepad.exe**' (MSW) or '**textedit**' (OSX).
+
+We use **CSV** (Comma Separated Values) files to load and save our datascapes. You edit these files using a spreadsheet program (LibreOffice), database (MySQL) or programatically (Python). But be careful to export as described below.
 
 ----
 ### CSV Formating
