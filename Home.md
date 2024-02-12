@@ -1,8 +1,13 @@
 ## Welcome to the GaiaViz wiki!
 
-- ## [User Commands](User-Commands)
-- ## [Native Tables](Native-Tables)
+- ### [User Commands - Load, Save, Edit & Create](User-Commands)
+- ### [Native Tables - Scenegraph of nodes with tags](Native-Tables)
+  - [CSV Conventions](CSV-Conventions)
+  - [Text Tags](Text-Tags)
+  
 
+----
+----
 ----
 ### The links below are Under Construction!
 
