@@ -1,5 +1,3 @@
-## CSV Conventions
-
 We use **CSV** (Comma Separated Values) files to load and save our datascapes. You can create and edit these files using a spreadsheet program (such as LibreOffice), database (MySQL, PostgreSQL...) or programatically (eg. Python).
 
 There is NO SUCH THING as a 'standard CSV' file. So we define our CSV conventions based on experience!
