@@ -1,44 +1,38 @@
-### - This is a DRAFT in progress! -
+## - DRAFT in progress! -
+
+### _**All you need is a node table to create scene!**_
 
 ----
 
-- [**Overview**](Native-Tables#overview)
-- [**Tables**](Native-Tables#tables)
-- [**Table Field Constants**](Native-Tables#table-field-constants)
-- [**Table Explained**](Native-Tables#table-explained)
+Global settings loaded with each dataset:
+- [**np_globals**](Native-Tables#np_globals) - User settings (GUI layout, OSC ports...)
+
+Hyperglyph Datascape (Topological Scene Graph with Links):
+- [**np_node**](Native-Tables#np_node) - Node params define hierarchy, geometry, color, etc.
   - [Tree Hierarchy & Links](Native-Tables#tree-hierarchy--links)
   - [Coordinates](Native-Tables#coordinates)
-- [**CSV Conventions**](Native-Tables#csv-conventions)
+- [**np_tag**](Native-Tables#np_tag) - Tags (aka labels) can reference a URL, File or App.
+- [**np_chmap**](Native-Tables#np_chmap) - Channel Map wires track data to node attributes.
+- [**np_track**](Native-Tables#np_track) - Track data (animation).
+
+Also see:
+- [**CSV Conventions**](CSV-Conventions)
 
 ----
 ## Overview
 
-Our **Native [Scene Graph](Scene-Graph)** can be stored and loaded as a set of tables located in the '**usr**' sub-folders (relative to the app). The primary table is the '**np_node**' table, which defines node attributes and tree hierarchy. Auxiliary (file) content such as **texture maps** and **3D models** are referenced by the **np_node** table using ID's (**texture_id, geometry_id**).  Metadata tables (**np_texture, np_models**) store the pathname and format info. There is also a **np_globals** table that stores the user environment and network connections (OSC port/IP).  Animation channel is set per node (**np_ch_in_id**) and is mapped to a combo of tracks (**np_track**) using a channel map table (**np_ch**).
+Our **[Scene Graph](https://en.wikipedia.org/wiki/Scene_graph)** is stored and loaded as a set of tables (typically located in the apps '**User**' sub-folders). The primary table is the '**np_node**' table, which defines node attributes and tree hierarchy. Auxiliary assets such as **texture maps** and **3D models** are referenced by the **np_node** table using ID's (**texture_id, geometry_id**). 
+
+Animation channel is set per node (**np_ch_in_id**) and is mapped to a combo of tracks (**np_track**) using a channel map table (**np_ch**).
 
 A good way to get familiar with the table structure is to create a simple scene with one or two nodes, save it (press 'K' key) and then try changing a few attributes by editing the file '**[dataset]_np_node.csv**' using a spreadsheet program.  Then load your modified node table ('L' key) to see your changes.
 
-----
-## Getting Started with Tables
-
-The **np_node** table (ie: [dataset]_np_node.csv) is a snapshot of the entire scene geometry.  It contains all information needed to represent the spatial characteristics of the scene at the specific moment the file is generated.  However, some global parameters are not stored in the file, such as window position, Alpha Mode (transparency type), and grid spacing....
-
-The **np_node** table also stores velocity rates that result in animation. However, the data that changes over time (per cycle) is stored in the **np_track** tables and mapped by the **np_ch** table, wich tracks assigned using **np_ch_in_id** and **np_ch_output** fields.
-
-It is possible to merge scenes from multiple tables.  This can be done by the user at runtime or at launch by passing in multiple file names.
-
-----
-## Tables
-
-Our [Scene Graph](Scene-Graph) data and user environment is stored using either MySQL DB tables or CSV files.
-
-- [**np_globals**](Native-Tables#np_globals) - User environment (fullscreen, menu mode, etc.) & network configs (MySQL, OSC).
-- [**np_node**](Native-Tables#np_node) - Node parameters (hierarchy, color, topology, etc.), cameras and grids.
-- [**np_tag**](Native-Tables#np_tag) - Node text tags (referenced in the node table using '**tag_id**').
-- [**np_chmap**](Native-Tables#np_chmap) - Node animation by mapping raw track data to node attributes ('**ch_in**').
-- [**np_track**](Native-Tables#np_track) - Raw track data.
+It is possible to merge scenes from multiple datasets.
 
 ----
 ### np_globals
+
+The **np_globals** table stores the user environment, such as the GUI layout and network connections (OSC port/IP).  
 
 | Field | Type | Description |
 | ----- | ---- | :---------- |
@@ -64,6 +58,10 @@ Example rows for globals table:
 
 ----
 ### np_node
+
+The **np_node** table (ie: [dataset]_np_node.csv) is a snapshot of the entire scene geometry.  It contains all information needed to represent the spatial characteristics of the scene at the specific moment the file is generated.  However, some global parameters are not stored in the file, such as window position, Alpha Mode (transparency type), and grid spacing....
+
+The **np_node** table also stores velocity rates that result in animation. However, the data that changes over time (per cycle) is stored in the **np_track** tables and mapped by the **np_ch** table, wich tracks assigned using **np_ch_in_id** and **np_ch_output** fields.
 
 | field_name | type | description |
 | ----- | ---- | :---------- |
@@ -511,31 +509,3 @@ By default the main grid has a default np_texture_id = 1, which corresponds to '
 The GPU memory determines the total size of the textures loaded.  Maximum texture size depends on GPU hardware, however the user does not need to be concerned as the loading routine will down-convert large textures (if required by the hardware.)  A typical GPU today will support a maximum size between 4096x4096 to 16384x16384.  Power of 2 sizes are also no longer required in most hardware, the texture loader will handle any necessary scaling.  
 
 All textures are converted to 8-bits per channel.  Both RGB and RGBA with alpha channel is supported.
-
-----
-## CSV Conventions
-
-**Comma Separated Values** (CSV) files are easily imported from spreadsheet programs and databases, but they lack standardization! So here is our convention:
-
-- Comma (,) is used for the field seperator.
-- **CRLF** line endings (DOS style, which works with Linux, OSX & MSW).
-- First **row** is the field names (for readability).
-- First **cell** (upper-left) is the '**id**' column (and table name), ie: **np_node_id**.
-- The first **record** (data) starts on the 2nd row.
-  - For convienance, we often start with a null record (unused by scene) to show default values.
-- Numbers (float, int, uchar, etc.)
-  - Numbers do NOT need to be quoted (ie: 42,0.1,777,3.14).
-  - By default, numbers are single precision **32bit** (signed) **int** or **float**.
-  - Some exceptions include color components (**8bit**) and **record_id** (**64bit**).
-- Text Strings:
-  - Double quotes designate (**ASCII**) text strings (ie: 42,"My Text",...).
-  - A quote within a text string must use **two double quotes**.
-  - example: "My ""quoted text""" -> My "quoted text"
-  - Fields containing a line-break, double-quote and/or commas must be quoted. 
-- Each record must terminate with a line ending (**CRLF**).
-- The file is expected to have one extra line break at the end, (the last line is blank.) .
-
-*Reading is tolerant to different line endings CRLF(MSW), CR(OSX) and LF(Linux). Writes using CRLF.
-
-For a general discussion on CSV formats see "Towards standardization" on wikipedia CSV page:
-- http://en.wikipedia.org/wiki/Comma-separated_values
