@@ -1,4 +1,4 @@
-There is NO SUCH THING as a 'standard CSV' file. So we define our CSV conventions based on experience!
+There is no 'standard' CSV format, hence we define ours here!
 
 ----
 ### CSV Raw Text Example
