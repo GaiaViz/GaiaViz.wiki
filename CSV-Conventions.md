@@ -3,7 +3,7 @@ We use **CSV** (Comma Separated Values) files to load and save our datascapes. Y
 There is NO SUCH THING as a 'standard CSV' file. So we define our CSV conventions based on experience!
 
 ----
-### CSV raw text example:
+### CSV raw text example
 
 ![CSV_raw-text.png](https://gaiaviz.com/download/docs/images/wiki/CSV_raw-text.png)
 
