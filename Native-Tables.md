@@ -1,6 +1,6 @@
 ## - DRAFT in progress! -
 
-### _**All you need is a node table to create scene!**_
+### _**All you need is a node table to create a scene!**_
 
 ----
 
