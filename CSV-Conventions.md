@@ -3,7 +3,7 @@ We use **CSV** (Comma Separated Values) files to load and save our datascapes. Y
 There is NO SUCH THING as a 'standard CSV' file. So we define our CSV conventions based on experience!
 
 ----
-### CSV raw text example
+### CSV Raw Text Example
 
 ![CSV_raw-text.png](https://gaiaviz.com/download/docs/images/wiki/CSV_raw-text.png)
 
@@ -34,7 +34,7 @@ HINT: Verify the **raw text formatting** with a text editor such as '**notepad.e
   - Most of our numbers are single precision **32bit** (signed) **int** or **float**.
   - Some exceptions include color components (**8bit**) and **record_id** (**64bit**).
 
-- UTF8 encoding:
+- UTF-8 encoding:
   - Can also use plain ASCII, which is directly compatible.
   - Our Text Tags have partial support for other languages.
 
@@ -47,7 +47,7 @@ HINT: Verify the **raw text formatting** with a text editor such as '**notepad.e
 *Reading is tolerant to different line endings CRLF(MSW), CR(OSX) and LF(Linux). We write using CRLF.
 
 ----
-### Python - CSV writing
+### Python - CSV Writing
 
 - Explicitly format the fields:
   - Force double quotes around strings.
