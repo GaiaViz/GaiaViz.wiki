@@ -68,6 +68,7 @@ HINT: Verify the **raw text formatting** with a text editor such as '**notepad.e
 ![CSV_LibreOffice_Save-As_2.png](https://gaiaviz.com/download/docs/images/wiki/CSV_LibreOffice_Save-As_2.png)
 
 Settings:
+- 'Character set:' `Unicode (UTF-8)`
 - 'Field delimiter' is a comma `,`
 - 'String delimiter' is a double quote `"`
 - '[x] Save cell content as shown'
