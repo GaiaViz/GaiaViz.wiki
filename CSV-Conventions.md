@@ -1,0 +1,82 @@
+## CSV Conventions
+
+We use **CSV** (Comma Separated Values) files to load and save our datascapes. You can create and edit these files using a spreadsheet program (such as LibreOffice), database (MySQL, PostgreSQL...) or programatically (eg. Python).
+
+There is NO SUCH THING as a 'standard CSV' file. So we define our CSV conventions based on experience!
+
+----
+### CSV raw text example:
+
+![CSV_raw-text.png](https://gaiaviz.com/download/docs/images/wiki/CSV_raw-text.png)
+
+HINT: Verify the **raw text formatting** with a text editor such as '**notepad.exe**' (MSW) or '**textedit**' (OSX).
+
+----
+### CSV Formating
+
+- **Field deliminator** is a **comma**: `,`
+
+- **String deliminator** is **double quotes**: `"`
+  - Strings can contain a line-break, double-quote pairs and/or commas. 
+  - Use (solo) double quotes `"` around string fields.
+    - `"Example String"`
+  - Use pairs of double quotes `""` within string fields.
+    - URL string:
+      - `"<a href=""www.example.com"">pairs of double quotes</a>"`
+    - Complete CSV row:
+      - `1,42,0,"and I ""quote!"" within a string",""`
+  - Note that an empty string will appear as a pair of double quotes `""` (as well).
+
+- Numbers (float, int, uchar, etc.)
+  - Number columns should **ONLY** have numbers (or nothing at all).
+    - `42,3.14,0.0,0,,,,,88`
+      - Empty values `,,` are treated as zero.
+      - Non-numeric characters are NOT allowed, such as `nan` or similar!
+  - Numbers should NOT be quoted.
+  - Most of our numbers are single precision **32bit** (signed) **int** or **float**.
+  - Some exceptions include color components (**8bit**) and **record_id** (**64bit**).
+
+- UTF8 encoding:
+  - Can also use plain ASCII, which is directly compatible.
+  - Our Text Tags have partial support for other languages.
+
+- First **row** is the field names.
+- First **cell** (upper-left) is the '**id**' column (and table name), ie: **np_node_id**.
+- The first **record** (data) starts on the 2nd row.
+  - For convienance, we often start with a null record (unused by scene) to show default values.
+- Each row is terminated with a **CRLF** line-ending*, including the last row!
+
+*Reading is tolerant to different line endings CRLF(MSW), CR(OSX) and LF(Linux). We write using CRLF.
+
+----
+### Python - CSV writing
+
+- Explicitly format the fields:
+  - Force double quotes around strings.
+  - Ascert floats are floats and that integers are integers.
+    - Do NOT allow non-numeric values in a numbers column (eg. `nan`).
+    - Empty value (nothing at all) in a field is okay.
+
+----
+### LibreOffice 'Save As' -> 'Export Text File'
+
+1) File -> Save As
+  - Save as type: `Text CSV (*.csv)`
+
+![CSV_LibreOffice_Save-As_1.png](https://gaiaviz.com/download/docs/images/wiki/CSV_LibreOffice_Save-As_1.png)
+
+2) Check '[x] Edit filters settings' box to get the settings dialog:
+
+![CSV_LibreOffice_Save-As_2.png](https://gaiaviz.com/download/docs/images/wiki/CSV_LibreOffice_Save-As_2.png)
+
+Settings:
+- 'Field deliminator' is a comma `,`
+- 'String deliminator' is a double quote `"`
+- '[x] Save cell content as shown'
+- '[x] Quote all text cells'
+
+Note that LibreOffice will automatically add the double quotes `""` for quotes that are within a string.
+
+----
+For a general discussion on CSV formats see "Towards standardization" on wikipedia CSV page:
+- http://en.wikipedia.org/wiki/Comma-separated_values
