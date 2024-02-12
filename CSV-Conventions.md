@@ -12,9 +12,9 @@ HINT: Verify the **raw text formatting** with a text editor such as '**notepad.e
 ----
 ### CSV Formating
 
-- **Field deliminator** is a **comma**: `,`
+- **Field delimiter** is a **comma**: `,`
 
-- **String deliminator** is **double quotes**: `"`
+- **String delimiter** is **double quotes**: `"`
   - Strings can contain a line-break, double-quote pairs and/or commas. 
   - Use (solo) double quotes `"` around string fields.
     - `"Example String"`
@@ -68,8 +68,8 @@ HINT: Verify the **raw text formatting** with a text editor such as '**notepad.e
 ![CSV_LibreOffice_Save-As_2.png](https://gaiaviz.com/download/docs/images/wiki/CSV_LibreOffice_Save-As_2.png)
 
 Settings:
-- 'Field deliminator' is a comma `,`
-- 'String deliminator' is a double quote `"`
+- 'Field delimiter' is a comma `,`
+- 'String delimiter' is a double quote `"`
 - '[x] Save cell content as shown'
 - '[x] Quote all text cells'
 
