@@ -4,6 +4,8 @@
 
 ----
 
+These are the 'native tables' we use to describe our scene.
+
 Global settings loaded with each dataset:
 - [**np_globals**](Native-Tables#np_globals) - User settings (GUI layout, OSC ports...)
 
@@ -31,6 +33,8 @@ It is possible to merge scenes from multiple datasets.
 
 ----
 ### np_globals
+
+_Good luck understanding it, just know the last parameter sets the value!_
 
 The **np_globals** table stores the user environment, such as the GUI layout and network connections (OSC port/IP).  
 
@@ -62,6 +66,9 @@ Example rows for globals table:
 The **np_node** table (ie: [dataset]_np_node.csv) is a snapshot of the entire scene geometry.  It contains all information needed to represent the spatial characteristics of the scene at the specific moment the file is generated.  However, some global parameters are not stored in the file, such as window position, Alpha Mode (transparency type), and grid spacing....
 
 The **np_node** table also stores velocity rates that result in animation. However, the data that changes over time (per cycle) is stored in the **np_track** tables and mapped by the **np_ch** table, wich tracks assigned using **np_ch_in_id** and **np_ch_output** fields.
+
+Also see:
+- [Field Constants](Field-Constants#np_node-table) - Description of specific field values.
 
 | field_name | type | description |
 | ----- | ---- | :---------- |
@@ -195,18 +202,7 @@ For usage and (title) formatting see [Text Tags](Text-Tags).
 | **track_2** | int/float | track 2 data |
 | **track_[#]** | int/float | n columns of track data |
 | ... | int/float | ... |
-
-----
-----
-## Table Field Constants
-
-- np_node table
-  - type
-  - topo
-  - geometry
-- np_globals
-- np_ch
-
+ 
 ----
 ## Tables Explained
 
@@ -273,6 +269,8 @@ Here is an example of the globals table (as of 2020-07-21):
 
 ----
 ### Tree Hierarchy & Links
+
+### _A forest of trees with links!_
 
 Tree hierarchy is defined in the [**np_node**](Native-Tables#np_node) table using the '**parent_id**' field which corresponts to the parents **np_node_id** (**primary key**) in the first column. 
 
