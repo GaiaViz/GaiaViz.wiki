@@ -4,9 +4,9 @@
 
 ----
 
-These are the 'native tables' we use to describe our scene.
+The datascape is stored as a set of 'native tables' in CSV format.  You can create a scene within the app or generate the tables using external tools (eg. Python, PHP, R, etc.)
 
-Global settings loaded with each dataset:
+Global attributes:
 - [**np_globals**](Native-Tables#np_globals) - User settings (GUI layout, OSC ports...)
 
 Hyperglyph Datascape (Topological Scene Graph with Links):
@@ -23,11 +23,11 @@ Also see:
 ----
 ## Overview
 
-Our **[Scene Graph](https://en.wikipedia.org/wiki/Scene_graph)** is stored and loaded as a set of tables (typically located in the apps '**User**' sub-folders). The primary table is the '**np_node**' table, which defines node attributes and tree hierarchy. Auxiliary assets such as **texture maps** and **3D models** are referenced by the **np_node** table using ID's (**texture_id, geometry_id**). 
+The datascape is a custom type of **[Scene Graph](https://en.wikipedia.org/wiki/Scene_graph)**, a forest of trees, but with **link** nodes that can span any two nodes in the scene. Each dataset has it's own folder, typically located in the apps '**User**' subfolder tree. The primary table is the '**np_node**' table, which defines node attributes and tree hierarchy. Auxiliary assets such as **texture maps** and **3D models** are referenced by the nodes **np_texture_id** and **np_geometry_id**. 
 
-Animation channel is set per node (**np_ch_in_id**) and is mapped to a combo of tracks (**np_track**) using a channel map table (**np_ch**).
+Animation channel (**np_ch_in_id**) is set per node and can be a combo of tracks (**np_track**) specified by the channel map table (**np_ch**).
 
-A good way to get familiar with the table structure is to create a simple scene with one or two nodes, save it (press 'K' key) and then try changing a few attributes by editing the file '**[dataset]_np_node.csv**' using a spreadsheet program.  Then load your modified node table ('L' key) to see your changes.
+A good way to get familiar with the table structure is to create a simple scene with a couple of nodes, save it (press 'K' key) and then try changing a few attributes by editing the file '**[dataset]_np_node.csv**' using a spreadsheet program.  Then load your modified node table ('L' key) to see your changes.
 
 It is possible to merge scenes from multiple datasets.
 
@@ -76,14 +76,14 @@ Also see:
 | **type** | int | Node type - camera, grid, pin, etc... (see key table). |
 | **np_data_id** | int | Auxillary node specific data, defined by the node type. |
 | **selected** | int | Selection set status, 1 if part of active set, 0 if not. |
-| **parent_id** | int | This nodes parent np_node_id, 0 for root nodes. |
+| **parent_id** | int | This nodes parent np_node_id, 0 for main root grid. |
 | **branch_level** | int | All grids are level = 0 with attached root nodes starting at level = 1. |
-| **child_id** | int | For links, defines the B-end (**np_node_id**) otherwise is the selected child node. |
-| **np_tag_id** | int | Currently selected child node also used for link node end B. |
-| **np_palette_id** | int | Color palette **foreign key** to [**np_palette** table](Native-Tables#np_palette). |
+| **child_id** | int | For links, defines the B-end (**np_node_id**). |
+| **np_tag_id** | int | Not yet implemented (intended to replace record_id for matching tags). |
+| **np_palette_id** | int | Color palette, which is indexed by np_color_id. |
 | **np_ch_in_id** | int | Channel input (tracks) **foreign key** to [**np_ch** table](Native-Tables#np_ch). |
-| **np_ch_out_id** | int | Channel output (tracks) **foreign key** to [**np_ch** table](Native-Tables#np_ch). |
-| **ch_sync_time** | int | Last track row read by channel input. |
+| **np_ch_out_id** | int | Channel output (tracks), not yet implemented. |
+| **ch_sync_time** | int | Last track row read by channel input (**np_ch_in_id**). |
 | **np_palette_id_alt** | int | Alternate **np_palette_id**, (eg. grid lines color). |
 | **np_color_id_alt** | int | Alternate **np_color_id**, (eg. grid lines color). |
 | **aux_a_x** | float | Node auxillary (custom) data, used for grid spacing. |
@@ -122,17 +122,17 @@ Also see:
 | **translate_vec_y** | float | Reserved. |
 | **translate_vec_z** | float | Reserved. |
 | **np_material_id** | int | Reserved. |
-| **np_geometry_id** | int | Geometry type. |
+| **np_geometry_id** | int | Geometry index, hard-coded primitive or a loaded 3D model. |
 | **line_width** | float | Wireframe thickness. |
 | **point_size** | float | Point size. |
 | **ratio** | float | Ration of torus (inner/outer radius) and rod (thickness). |
-| **np_color_id** | int | Color index **foreign key** to [**np_palette** table](Native-Tables#np_palette). |
+| **np_color_id** | int | Color index used with [**np_palette** table](Native-Tables#np_palette). |
 | **color_r** | ubyte | Red (RGBA) color componet. |
 | **color_g** | ubyte| Green (RGBA) color componet. |
 | **color_b** | ubyte | Blue (RGBA) color componet. |
 | **color_a** | ubyte | Alpha transparency (RGBA) component. |
 | **color_fade** | int | Reserved. |
-| **np_texture_id** | int | Texture map **foreign key** to [**np_texture** table](Native-Tables#np_texture). |
+| **np_texture_id** | int | Texture map index, see [**np_texture**](Native-Tables#np_texture). |
 | **hide** | int | Hides the node. |
 | **freeze** | int | Freezes node animation and locks editing. |
 | **np_topo_id** | int | Topology applied to nodes children. |
