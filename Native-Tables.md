@@ -8,6 +8,7 @@ The datascape is stored as a set of 'native tables' in CSV format.  You can crea
 
 Global attributes:
 - [**np_globals**](Native-Tables#np_globals) - User settings (GUI layout, OSC ports...)
+- [**np_presets**](Native-Tables#np_presets) - A set of paths to quickly load/store datasets.
 
 Hyperglyph Datascape (Topological Scene Graph with Links):
 - [**np_node**](Native-Tables#np_node) - Node params define hierarchy, geometry, color, etc.
@@ -23,13 +24,12 @@ Also see:
 ----
 ## Overview
 
-The datascape is a custom type of **[Scene Graph](https://en.wikipedia.org/wiki/Scene_graph)**, a forest of trees, but with **link** nodes that can span any two nodes in the scene. Each dataset has it's own folder, typically located in the apps '**User**' subfolder tree. The primary table is the '**np_node**' table, which defines node attributes and tree hierarchy. Auxiliary assets such as **texture maps** and **3D models** are referenced by the nodes **np_texture_id** and **np_geometry_id**. 
+The datascape is a custom type of **[Scene Graph](https://en.wikipedia.org/wiki/Scene_graph)**, a forest of trees, but with the exception that **link** nodes can span any two nodes in the scene (unrestricted). The primary table is the '**np_node**' table, which defines visual attributes and tree hierarchy. Auxiliary assets such as **texture maps** and **3D models** are referenced by the nodes **np_texture_id** and **np_geometry_id**. Animation channel (**np_ch_in_id**) is set per node and can be a combo of tracks (**np_track**) specified by the channel map table (**np_ch**).
 
-Animation channel (**np_ch_in_id**) is set per node and can be a combo of tracks (**np_track**) specified by the channel map table (**np_ch**).
+Each dataset has it's own (unique) folder named for the dataset, typically located in the apps `'User/...'` subfolder tree. There is also a `'User/_Global_/'` folder that contains (shared) assets loaded at app launch (images, 3D models, and initial user environment).
+Note that it is possible to merge scenes from multiple datasets.
 
 A good way to get familiar with the table structure is to create a simple scene with a couple of nodes, save it (press 'K' key) and then try changing a few attributes by editing the file '**[dataset]_np_node.csv**' using a spreadsheet program.  Then load your modified node table ('L' key) to see your changes.
-
-It is possible to merge scenes from multiple datasets.
 
 ----
 ### np_globals
