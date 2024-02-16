@@ -1,6 +1,6 @@
-## - DRAFT in progress! -
+#### - DRAFT in progress! -
 
-### _**All you need is a node table to create a scene!**_
+_**All you need is a node table to create a scene!**_
 
 ----
 
@@ -8,7 +8,7 @@ The datascape is stored as a set of 'native tables' in CSV format.  You can crea
 
 Global attributes:
 - [**np_globals**](Native-Tables#np_globals) - User settings (GUI layout, OSC ports...)
-- [**np_presets**](Native-Tables#np_presets) - A set of paths to quickly load/store datasets.
+- [**np_preset**](Native-Tables#np_preset) - Quick access datasets name and path (1, 2 & 3 key).
 
 Hyperglyph Datascape (Topological Scene Graph with Links):
 - [**np_node**](Native-Tables#np_node) - Node params define hierarchy, geometry, color, etc.
@@ -206,7 +206,7 @@ For usage and (title) formatting see [Text Tags](Text-Tags).
 ----
 ### Tree Hierarchy & Links
 
-### _A forest of trees with links!_
+_A forest of trees with links!_
 
 Tree hierarchy is defined in the [**np_node**](Native-Tables#np_node) table using the '**parent_id**' field which corresponts to the parents **np_node_id** (**primary key**) in the first column. 
 
@@ -222,17 +222,17 @@ In general, (most) nodes create a new object on import and are re-assigned ID's.
 
 Note that if you save a file, then read it back in, delete and/or add some nodes, then re-save, you will get a different set of IDs. To keep track of nodes over multiple sessions, use **record_id** (with **np_table_id**). 
 
-#### parent_id
+`parent_id`
 
 The parent ID determines the tree hierarchy.  Root-Nodes are set to zero, all child nodes must specify the 'parent_id', which is the only parameter used to build the hierarchy.
 
-#### child_id
+`child_id`
 
 The **child_id** has two uses:
  - It specifies which branch was last traversed (for user navigation behavior).
  - For links, it defines the **B-end**, for details see node [**type = link**](Native-Tables#type).
 
-#### branch_level
+`branch_level`
 
 Root nodes have 'branch_level' = 1. The level increases with each additional child branch, ie: the primary torus (on a default pin) is set to level = 2.  All grids (regardless of location in a hierarchy) have branch_level = 0, which resets their attached root nodes to level 1.
 
@@ -241,7 +241,7 @@ Note that the **branch_level** is automatically set during the import process. W
 ----
 ### Coordinates
 
-#### Also see [Topo Coordinates](Topo-Coordinates) for detailed description!
+- Also see [Topo Coordinates](Topo-Coordinates) for detailed description!
 
 The following table describes the coordinate system for a KML based Sphere in comparison to a Torus. The range for the two are the same, except for translate_y where the Torus has a range of -180 to 180 latitude vs KML -90 to +90 deg. Cube and Grid topo coordinates are the same as a Torus. Latitude values greater then +/- 90 degrees are wrapped onto the Sphere, (causes upside down object.) For detail see 'Topologies & Coordinates' section.
 
@@ -374,14 +374,14 @@ http://code.google.com/apis/kml/documentation/kmlreference.html
 *At this time, all cameras coordinates are relative to the World Origin, which is flat cartesian space, (non-spherical coordinates.) Future updates will allow for attaching a camera to any node. Attaching a camera to a parent with a Sphere topo type would result in polar coordinates.
 
 ---
-### scale
+### Scale
 
 Object size is set by 'scale_x/y/z'. A scale value of 0.5 is equivalent to a 50% reduction, default is 1.0 which results in no change in size. Valid scale values can be very small or large. A negative value results in an inversion of the geometry, including all child nodes of the current node. For uniform scaling the x, y and z values must be identical. Individual axes may have different scale values. This results in non-uniform scaling which causes an object to appear stretched or squished.
 
 In general 'scale_rate_x/y/z' is used internally by the application but is not practical if set to a value other then zero.  Otherwise continuos scaling will occur and an object will typically become far too large.
 
 ---
-### ratio
+### Ratio
 
 The 'ratio' sets the inner and outer radius of a torus. Range is between 0.01 and 1.0, where 1.0 is a donut with no hole and 0.01 is a very thin donut. The default ratio is 0.1 which is equivalent to 10% of the outer radius. Nodes attached to a parent of Torus topo type are positioned relative to the surface, so scale and ratio (inner radius) effect the position.
 
@@ -390,32 +390,32 @@ The 'ratio' sets the inner and outer radius of a torus. Range is between 0.01 an
 ---
 ### Color
 
-#### color_r/g/b/a
+`color_r/g/b/a`
 Sets the RGBA of a node and is usually based on the 'color_index' that maps to a palette of colors, default palette has 20 colors, larger index numbers are mapped into the palette range. T
 
-#### color_a
+`color_a`
 Sets the alpha transparency and is not set by the '**color_index**'. Texture maps can be RGBA with per pixel alpha values.
 
 Note that you may set the color to any custom RGBA you choose, but if the user changes the color, the custom color will be lost.
 
-#### color_id
+`color_id`
 
-#### palette_id
+`np_palette_id`
 
 ----
 ### Text Tags
 
-#### record_id
+`record_id`
 
 Because the node 'id' is subject to automatic re-assignment by the app, the 'record_id' is provided for the user to keep track of the orginal (internal or external) record that the node represents. It is retained by the node and is not modified by the application. This may be used in conjuction with **np_table_id** to reference which external DB table the record originates.
 
-#### table_id
+`np_table_id`
 
 Both the **np_table_id** and **np_record_id** are used to attach tags to nodes. So they need to match across tables (**np_tag** & **np_node**).
 
 *In the future we plan to switch to using the *np_tag_id** (adding it to the **np_node** table) to attach tags to nodes, as this will allow for multiple tags to belong to a single external record.
 
-#### title
+`title`
 
 The tag title can be plain (ASCII) text or formatted as a URL path.  For details see: [Text Tags](Text-Tags) usage.
 
@@ -431,7 +431,8 @@ A single channel can map multiple tracks to a single node. In example, move a no
 ----
 ### Texture Maps
 
-#### texture_id
+`np_texture_id`
+
 Specifies which texture map to apply. When texture_id = 0 the texture map is disabled, zero is the default for most objects. The root-grid has a default texture_id = 1 that is loaded from 'map00001.jpg'. For detail see 'File - Texture Maps' section.
 
 We use the [FreeImage](http://freeimage.sourceforge.net) library to load textures, which [supports a large variety of image formats](http://freeimage.sourceforge.net/features.html). The file loading routine first scans the folder 'usr/images' for files named mapXXXX.jpg and then loads files (in the same folder) with any other name. It will also load textures when loading a 3D model (as specified in the model file) and any files specified in a '**np_texture**' table.
