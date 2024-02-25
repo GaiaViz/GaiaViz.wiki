@@ -26,8 +26,11 @@ Also see:
 
 The datascape is a custom type of **[Scene Graph](https://en.wikipedia.org/wiki/Scene_graph)**, a forest of trees, but with the exception that **link** nodes can span any two nodes in the scene (unrestricted). The primary table is the '**np_node**' table, which defines visual attributes and tree hierarchy. Auxiliary assets such as **texture maps** and **3D models** are referenced by the nodes **np_texture_id** and **np_geometry_id**. Animation channel (**np_ch_in_id**) is set per node and can be a combo of tracks (**np_track**) specified by the channel map table (**np_ch**).
 
-Each dataset has it's own (unique) folder named for the dataset, typically located in the apps `'User/...'` subfolder tree. There is also a `'User/_Global_/'` folder that contains (shared) assets loaded at app launch (images, 3D models, and initial user environment).
-Note that it is possible to merge scenes from multiple datasets.
+Each dataset has it's own (unique) folder named for the dataset, typically located in the apps `'User/...'` subfolder tree, eg:
+
+- `User/Prototypes/2024-02-16/proto-20240216T080607/csv/proto
+
+There is also a `'User/_Global_/'` folder that contains (shared) assets loaded at app launch (images, 3D models, and initial user environment). Note that it is possible to merge scenes from multiple datasets.
 
 A good way to get familiar with the table structure is to create a simple scene with a couple of nodes, save it (press 'K' key) and then try changing a few attributes by editing the file '**[dataset]_np_node.csv**' using a spreadsheet program.  Then load your modified node table ('L' key) to see your changes.
 
