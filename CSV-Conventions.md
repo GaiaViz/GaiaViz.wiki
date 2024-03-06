@@ -5,7 +5,8 @@ There is no 'standard' CSV format, hence we define ours here!
 
 ![CSV_raw-text.png](https://gaiaviz.com/download/docs/images/wiki/CSV_raw-text.png)
 
-HINT: Verify the **raw text formatting** with a text editor such as '**notepad.exe**' (MSW) or '**textedit**' (OSX).
+> [!NOTE]
+> HINT: Verify the **raw text formatting** with a text editor such as '**notepad.exe**' (MSW) or '**textedit**' (OSX).
 
 We use **CSV** (Comma Separated Values) files to load and save our datascapes. You edit these files using a spreadsheet program (LibreOffice), database (MySQL) or programatically (Python). But be careful to export as described below.
 
