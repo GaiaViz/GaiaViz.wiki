@@ -24,17 +24,20 @@ Related to:
 
 The '**Text Tag**' tool lets you manually create and modify tags:
 
-- **T** - Toggles the **Tag Tool** ON/OFF.
-  - **Enter** - switches between **Tag Edit** and **Tag Style**:
-    - **Tag Edit** mode modifies the text.
-      - Press **Enter** or **Esc** to return to **Tag Style** mode.
-    - **Tag Style** keys:
-      - Can select tags as usual with keyboard keys and/or mouse.
-      - **H** - toggles hide/unhide.
-        - **Alt+H** - hide all text tags.
-      - **F** - changes the font type (**Shift+F** for previous).
-      - **Z** - scales the tag size up (**Shift+Z** scales down).
-      - **B** - changes the tag box style (outline or node color text).
+- **Enter** key for **Tag Edit** mode:
+  - **Tag Edit** mode modifies the text.
+    - **Arrow** keys move the cursor.
+    - **Ctrl+V** paste text from OS clipboard.
+    - **Esc** switches to **Tag Style** mode.
+    - **Enter** will revert to previous mode.
+
+- **T** key toggles the **Tag Style** mode ON/OFF
+  - Can select tags as usual with keyboard keys and/or mouse.
+  - **H** - toggles hide/unhide.
+    - **Alt+H** - hide all text tags.
+  - **F** - changes the font type (**Shift+F** for previous).
+  - **Z** - scales the tag size up (**Shift+Z** scales down).
+  - **B** - changes the tag box style (outline or node color text).
 - Camera mode (**C** key) controls scene wide tag view behavior:
   - **Z** - scales display size of all tags.
   - **Alt+Z** - changes all (visible) tags view mode, as follows:
