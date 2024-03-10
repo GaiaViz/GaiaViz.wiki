@@ -1,4 +1,8 @@
-### Return to [User-Commands](User-Commands#text-tag-console)
+Related to:
+- [User Commands](User-Commands#text-tag-console)
+- [Native Tables](Native-Tables)
+  - [np_node](Native-Tables#np_node)
+  - [np_tag](Native-Tables#np_tag)
 
 ***
 
@@ -15,7 +19,6 @@
   - Local file opened by the default OS handler (app specified by mime type).
   - Local app with optional command line arguments.
   - URL with 'record_id' appended as a parameter.
-  -
 
 ***
 
@@ -50,7 +53,7 @@ The '**Text Tag**' tool lets you manually create and modify tags:
   - Local files are opened using the default OS app (using the OS command line 'start [URL/filepath]').
   - URL's are opened by the default OS browser (using the default URL path with record_id or a custom URL).
 
-#### Tag format for custom URL or filepath:
+#### Tag format as URL or Filepath:
 
 - URL tag format can start with either **`<a href="...`** or **`www.`** or **`http`** or **`https`**, ie:
   - `<a href="https://gaiaviz.com">GaiaViz</a>`
@@ -62,8 +65,6 @@ The '**Text Tag**' tool lets you manually create and modify tags:
 - Command line arguments require the app to have additional quotes:
   - `<a href=""GaiaViz.exe" -f User/proto/proto-Example_npe.bat">Load proto-Example dataset</a>`
     - Extra set of double quotes around 'GaiaViz.exe' is MSW syntax (and required).
-
-Also see: [Native Tables - CSV Conventions](Native-Tables#csv-conventions)
 
 #### All other tags (that are **NOT** formatted as a filepath nor URL):
 - Will open in the browser with the default '**np_browser**' path defined in the '**globals**' table with the '**record_id**' appended, (allows for full record retrieval using a database driven website), ie:
