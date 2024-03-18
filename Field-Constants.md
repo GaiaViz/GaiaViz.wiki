@@ -19,7 +19,7 @@
 
 ***
 
-## Available geometry code
+## Available geometry types
 |Number|Geometry Name| Number|Geometry Name|
 | --- | --- | --- | --- |
 |0 | Cube wireframe|1 | Cube solid|
@@ -35,3 +35,22 @@
 |20 | Square wireframe|21 | Square solid (default Grid shape)|
 | -- | -- | -- | -- |
 |10000+ | for 3D models |
+
+## Available topology types
+| Name | Number | Description |
+| --- | --- | --- |
+|Cube | 1 | six facet coord system for each side of cube|
+|Sphere | 2 | spherical coords compatible with KML|
+|Torus | 3 | default branchLevel = 1 attached to glyph|
+|Cylinder | 4 | cylindrical coords|
+|Pin | 5 | default root glyph shaped as icecream cone|
+|Rod | 6 | similar to cylinder and glyph|
+|Point | 7 | spherical coords with no offset or scale|
+|Plane | 8 | no offset, no scale, cartesian coords|
+|Zcube | 9 | Each cube face is a topo 'subspace' 0-5|
+|Zsphere | 10 | spherical coords with z scaling|
+|Ztorus | 11 | default branchLevel = 1 attached to glyph|
+|Zcylinder | 12 | cylindrical coords|
+|Zrod | 13 | topo rod that orients itself to world coords|
+|Spiral | 14 | morphs from torus to conical spiral|
+|Video | 15 | video sequence (AI recognition)|
