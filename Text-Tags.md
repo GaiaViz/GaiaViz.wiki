@@ -58,10 +58,11 @@ The '**Text Tag**' tool lets you manually create and modify tags:
 
 #### Tag format as URL or Filepath:
 
-- URL tag format can start with either **`<a href="...`** or **`www.`** or **`http`** or **`https`**, ie:
+- URL tag formats:
   - `<a href="https://gaiaviz.com">GaiaViz</a>`
   - `www.gaiaviz.com`
   - `http://gaiaviz.com`
+  - `https://gaiaviz.com`
 - Filepath tags need to start with **`<a href="...`** and can be absolute or relative:
   - `<a href="C:/data/GaiaViz/User/_Global_/images/map00001.jpg">map00001.jpg</a>`
   - `<a href="User/images/_Global_/map00001.jpg">map00001.jpg</a>`
