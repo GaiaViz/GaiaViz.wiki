@@ -58,11 +58,15 @@ The '**Text Tag**' tool lets you manually create and modify tags:
 
 #### Tag format as URL or Filepath:
 
-- URL tag formats:
-  - `<a href="https://gaiaviz.com">GaiaViz</a>`
+- URL tag formats in the GUI:
   - `www.gaiaviz.com`
   - `http://gaiaviz.com`
   - `https://gaiaviz.com`
+  - `<a href="https://gaiaviz.com">GaiaViz</a>`
+    - HTML tag will display ONLY 'GaiaViz' in the GUI.
+    - Additional pairs of double quotes are required in the CSV tag file.
+    - CSV formating examples here: [CSV Conventions](CSV-Conventions#csv-raw-text-example)
+
 - Filepath tags need to start with **`<a href="...`** and can be absolute or relative:
   - `<a href="C:/data/GaiaViz/User/_Global_/images/map00001.jpg">map00001.jpg</a>`
   - `<a href="User/images/_Global_/map00001.jpg">map00001.jpg</a>`
