@@ -17,13 +17,15 @@ We use **CSV** (Comma Separated Values) files to load and save our datascapes. Y
 
 - **String delimiter** is **double quotes**: `"`
   - Strings can contain a line-break, double-quote pairs and/or commas. 
-  - Use (solo) double quotes `"` around string fields.
+  - Use (solo) double quotes `"` around simple string fields:
     - `"Example String"`
-  - Use pairs of double quotes `""` within string fields.
+  - Use pairs of nested double quotes `""` within string fields:
+    - Tag 'title' with a quote inside:
+      - `"and I ""quote!"" within a string"`
     - URL string:
       - `"<a href=""www.example.com"">pairs of double quotes</a>"`
-    - Complete CSV row:
-      - `1,42,0,"and I ""quote!"" within a string",""`
+    - Filepath to an app and passing a command line argument:
+      - `"<a href=""""GaiaViz.exe"" -f User/Tutorials/Tags/U-key-Open-App_npe.bat"">GaiaViz app</a>"`
   - Note that an empty string will appear as a pair of double quotes `""` (as well).
 
 - Numbers (float, int, uchar, etc.)
