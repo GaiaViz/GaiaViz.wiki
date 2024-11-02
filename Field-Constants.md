@@ -1,19 +1,19 @@
 ----
-## Native Table Field Constants
+## Native Table - Field Constants
 
 - `np_node` table
-  - [`type`](#node-type-constants) - node `type` can be a camera, glyph, grid or link.
-  - [`np_topo_id`](#node-np_geometry_id-primitives) is the glyph's topological space (child coordinate space).
+  - [`type`](#node-type-constants) - scene node types include camera, glyph, grid or link.
+  - [`np_topo_id`](#node-np_geometry_id-primitives) - glyph's topological space (child coordinate space).
     - Topology and Geometry are not the same and set separately!
-  - [`geometry_id`](#node-np_topo_id) is the shape drawn (hard-coded primitive or 3D model).
-  - [`np_palette_id`](#node-np_palette_id) is the color palette used by the node.
-    - `np_color_id` is the color index within the palette.
-  - [`tag_mode`](#node-tag_mode) (encoded) text tag display attributes: hide/show, font, size, box style.
+  - [`geometry_id`](#node-np_topo_id) - shape drawn (hard-coded primitive or 3D model).
+  - [`np_palette_id`](#node-np_palette_id) - color palette used by the node.
+    - `np_color_id` - color index within the palette.
+  - [`tag_mode`](#node-tag_mode) - (encoded) text tag display attributes: hide/show, font, size, box style.
   - Also see [Native Tables](Native-Tables#np_node) for node scene graph overview.
-- `np_globals`
+- `np_globals` table
   - fullscreen
-  - menu mode
-- `np_ch-map`
+  - `menu_mode`
+- `np_ch-map`table
 
 
 ***
@@ -46,18 +46,18 @@
 ## Node `np_topo_id`
 | Name | Number | Description |
 | --- | --- | --- |
-|Cube | 1 | six facet (`subspace`) coord system for each side of cube |
-|Sphere | 2 | spherical coords compatible with KML|
-|Torus | 3 | default branchLevel = 1 attached to glyph, uses `ratio`|
-|Cylinder | 4 | cylindrical coords |
-|Pin | 5 | default root glyph shaped as icecream cone|
-|Rod | 6 | similar to cylinder and glyph|
-|Point | 7 | spherical coords with no offset or scale|
-|Plane | 8 | no offset, no scale, cartesian coords|
-|Zcube | 9 | Each cube face is a topo 'subspace' 0-5|
-|Zsphere | 10 | spherical coords with z scaling|
-|Ztorus | 11 | default branchLevel = 1 attached to glyph|
-|Zcylinder | 12 | cylindrical coords|
-|Zrod | 13 | topo rod that orients itself to world coords|
-|Spiral | 14 | morphs from torus to conical spiral|
-|Video | 15 | video sequence (Edge-AI)|
+| 1 | Cube | has six `subspace` (0-5) coord systems, one for each facet of the cube |
+| 2 | Sphere | GIS coords compatible with KML, surface is `translate_z` = 0.0 |
+| 3 | Torus | donut shape with inner and outer radius `ratio`|
+| 4 | Cylinder | cylindrical coords |
+| 5 | Pin | default root glyph shaped as icecream cone, `translate_x` is height | 
+| 6 | Rod | cylinder shape, but coords similar to pin but does not scale children | 
+| 7 | Point | similar to Sphere topo, but center is `translate_z` = 0.0 vs surface |
+| 8 | Plane | 3D cartesian coords and does not scale children |
+| 9 | Zcube | Each cube face is a topo 'subspace' 0-5 |
+| 10 | Zsphere | spherical coords with z scaling |
+| 11 | Ztorus | default branchLevel = 1 attached to glyph |
+| 12 | Zcylinder | cylindrical coords |
+| 13 | Zrod | topo rod that orients itself to world coords |
+| 14 | Spiral | morphs from torus to conical spiral |
+| 15 | Video | video sequence (Edge-AI) |
