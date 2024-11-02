@@ -1,25 +1,32 @@
 ----
-## Field Constants
+## Native Table Field Constants
 
-- np_node table
-  - type - camera, grid, glyph, link
-  - Topology and Geometry (similar, but not the same)
-    - topology is the spatial distribution of the child nodes
-       - cube, cylinder, sphere, torus...
-    - geometry is the shape used (hard-coded primitive or 3D models)
-       - cube wireframe, cube solid, cylinder wireframe... sphere.. torus...
-  - palette_id
-  - color_id
-  - tag_mode (encoded)
-- np_globals
+- `np_node` table
+  - [`type`](#node-type-constants) - node `type` can be a camera, glyph, grid or link.
+  - [`np_topo_id`](#node-np_geometry_id-primitives) is the glyph's topological space (child coordinate space).
+    - Topology and Geometry are not the same and set separately!
+  - [`geometry_id`](#node-np_topo_id) is the shape drawn (hard-coded primitive or 3D model).
+  - [`np_palette_id`](#node-np_palette_id) is the color palette used by the node.
+    - `np_color_id` is the color index within the palette.
+  - [`tag_mode`](#node-tag_mode) (encoded) text tag display attributes: hide/show, font, size, box style.
+  - Also see [Native Tables](Native-Tables#np_node) for node scene graph overview.
+- `np_globals`
   - fullscreen
   - menu mode
-- np_ch
+- `np_ch-map`
 
 
 ***
 
-## Available geometry types
+## Node **`type`**
+| Value | Node Type | Description |
+| --- | --- | --- |
+| 1 | camera| Camera (default scene has 4 cameras) |
+| 5 | glyph | Glyph objects have geometry and topology |
+| 6 | grid | Grid (either main grid or a subgrid) |
+| 7 | link | Link between two nodes (glyph and/or grid), use `ratio` for thickness |
+
+## Node `np_geometry_id` (primitives)
 |Number|Geometry Name| Number|Geometry Name|
 | --- | --- | --- | --- |
 |0 | Cube wireframe|1 | Cube solid|
@@ -30,19 +37,19 @@
 |10 | Octahedron wireframe|11 | Octahedron solid|
 |12 | Tetrahedron wireframe|13 | Tetrahedron solid|
 |14 | Icosahedron wireframe|15 | Icosahedron solid|
-|16 | Pin (icecream cone) solid|17 | Pin (icecream cone) wireframe|
+|16 | Pin solid (order reversed) |17 | Pin wireframe (order reversed) |
 |18 | Cylinder wireframe|19 | Cylinder solid|
 |20 | Square wireframe|21 | Square solid (default Grid shape)|
 | -- | -- | -- | -- |
-|10000+ | for 3D models |
+|10000+ | 3D model in `User\_Global_\models` |
 
-## Available topology types
+## Node `np_topo_id`
 | Name | Number | Description |
 | --- | --- | --- |
-|Cube | 1 | six facet coord system for each side of cube|
+|Cube | 1 | six facet (`subspace`) coord system for each side of cube |
 |Sphere | 2 | spherical coords compatible with KML|
-|Torus | 3 | default branchLevel = 1 attached to glyph|
-|Cylinder | 4 | cylindrical coords|
+|Torus | 3 | default branchLevel = 1 attached to glyph, uses `ratio`|
+|Cylinder | 4 | cylindrical coords |
 |Pin | 5 | default root glyph shaped as icecream cone|
 |Rod | 6 | similar to cylinder and glyph|
 |Point | 7 | spherical coords with no offset or scale|
@@ -53,4 +60,4 @@
 |Zcylinder | 12 | cylindrical coords|
 |Zrod | 13 | topo rod that orients itself to world coords|
 |Spiral | 14 | morphs from torus to conical spiral|
-|Video | 15 | video sequence (AI recognition)|
+|Video | 15 | video sequence (Edge-AI)|
