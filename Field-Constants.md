@@ -77,7 +77,7 @@
 | 11 | Ztorus | akin to a torus with zero thickness, despite how it is drawn  |
 | 12 | Zcylinder | akin to cylindrical coords but with radius = 0.0 |
 | 13 | Zrod | akin to Zcylinder but scale does not affect scale/size of children |
-| 14 | Spiral | a conical spiral with params for inner/outer radius and height |
+| 14 | Spiral | conical spiral with inner radius, outer radius and height |
 | 15 | Video | running time-lapse of video sequence (Edge-AI) |
 
 *The grids (topo = plane) and most Z-topo types do NOT affect children size (`scale_x/y/z`). But they DO affect the children's `translate_x/y/z` position. This allows for compacting/expanding the relative position (eg. height) of distributed (root) nodes on a grid or Z-topo type.
@@ -160,13 +160,15 @@
 
 ***
 
-## Node `tag_mode` for Glyph, Link and Grid
+## Node `tag_mode`
 
 The `tag_mode` sets the active display mode of a node's text tag.  Such as size, font, box style and hide/show. It is a hex encoded value converted to int32 type in the CSV/DB tables.
 
 The first 2 bytes are the size, 3rd byte is font, 4th byte (least significant) is box style and hide/show.
 
 Easiest way is to save a scene with the desired `tag_mode` and cut-n-paste the value into your code, here are a couple examples:
+
+### Example for Glyph, Link and Grid
 
 | Node `tag_mode` (int32) | Hex (equivalent) | Description |
 | --- | --- | --- |
@@ -177,24 +179,18 @@ Easiest way is to save a scene with the desired `tag_mode` and cut-n-paste the v
 | 129695776 | `0x07BB0020` | 2X size, node colored text (no outline), shown |
 | 129696017 | `0x07BB0111` | 2X size, white text & colored outline, bold font, shown |
 
-See the cheatsheet (press '?' key) to modify text tags.
-
-Lastly, each camera has it's own (global) tag properites which control size ('Z' key) and proportional scale mode ('Alt+Z' key).
-
-
 ***
 
-## (Global) Node `tag_mode` for Camera
+Each camera has it's own (global) tag properites which control size ('Z' key) and proportional scale mode ('Alt+Z' key).
 
-Camera node `tag_mode` sets the global tag display mode (per camera).  Such as relative size and hide/show **ALL**. It is a hex encoded value converted to int32 type in the CSV/DB tables (same as other nodes above).
-
-Here are the key mode examples (same scale factor):
+### Example for Camera (Global Scale Factor) 
 
 | Camera `tag_mode` (int32) |  Hex (equivelant) | Description  |
 | --- | --- | --- |
-| 65536032 | 03E80020 | Hide All |
-| 65536033 | 03E80021 | Fixed size (relative to the screen) |
-| 65536034 | 03E80022 | Glyph scale (billboard style) |
-| 65536035 | 03E80023 | Distance scale (logarithmic based on cam distance) |
+| 65536032 | `0x03E80020` | Hide All |
+| 65536033 | `0x03E80021` | Fixed size (relative to the screen) |
+| 65536034 | `0x03E80022` | Glyph scale (billboard style) |
+| 65536035 | `0x03E80023` | Distance scale (logarithmic based on cam distance) |
+ the cheatsheet (press '?' key) manually modify text tags.
 
 *The upper 2 bytes are a global scale factor (proportional size), across all modes.
