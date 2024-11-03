@@ -26,6 +26,9 @@
 | 6 | grid | Grid (either main grid or a subgrid) |
 | 7 | link | Link between two nodes (glyph and/or grid), use `ratio` for thickness |
 
+
+***
+
 ## Node `np_geometry_id` (primitives)
 | id | Geometry Name |
 | --- | --- |
@@ -54,6 +57,9 @@
 | -- | -- |
 |10000+ | 3D model in `User\_Global_\models` |
 
+*3D model files start at `np_geometry_id` = 10000, lower numbers reserved for built-in geometries.
+
+***
 
 ## Node `np_topo_id`
 | id | Name | Description |
@@ -75,6 +81,9 @@
 | 15 | Video | running time-lapse of video sequence (Edge-AI) |
 
 *The grids (topo = plane) and most Z-topo types do NOT affect children size (`scale_x/y/z`). But they DO affect the children's `translate_x/y/z` position. This allows for compacting/expanding the relative position (eg. height) of distributed (root) nodes on a grid or Z-topo type.
+
+
+***
 
 ## Node **`np_palette_id`**
 
@@ -116,10 +125,12 @@
 | 25 | 0-127 | greyscale inverted |
 
 
+***
+
 ## Node **`np_color_id`**
 
 - Most palettes are smooth gradients with `np_color_id ` range of 0-127.
-- However, the default `np_palette_id` = 0 is 20 distinct colors shown below:
+- However, the default `np_palette_id` = 0 is 20 distinct colors as shown below:
 
 | Value | RGB | Color |
 | --- | --- | --- |
@@ -145,3 +156,27 @@
 | 19 | 255,255,255 | White |
 
 *Color names based on: https://coolors.co with some (alternate names).
+
+
+***
+
+## Node `tag_mode`
+
+The `tag_mode` sets the active display mode of a node's text tag.  Such as hide/show, font type, size and box style. It is a binary encoded value converted to int32 type in the CSV/DB tables.  The easiest way is to save a scene with the desired `tag_mode` and cut-n-paste the value into your code.
+
+The first 2 bytes (Big-Endian) are the size, 3rd byte is font, 4th byte is box style and hide/show.
+
+Here is a couple of useful examples (feel free to cut-n-paste):
+
+| `tag_mode` int32 | hex | Description |
+| --- | --- | --- |
+| 65536016 | `03E80010` | white text with colored outline, hidden |
+| 65536017 | `03E80011` | white text with colored outline, shown |
+| 65536032 | `03E80020` | node colored text (no outline), hidden (default) |
+| 65536033 | `03E80020` | node colored text (no outline), shown |
+| 129695776 | `07BB0020` | approx 2X size, node colored text (no box outline), shown |
+| 129696017 | `07BB0111` | approx 2X size, white text with colored outline, bold font, shown |
+
+See the cheatsheet (press '?' key) to modify text tags.
+
+Lastly, each camera has its own (global) tag properites which control size ('Z' key) and proportional scale mode ('Alt+Z' key).
