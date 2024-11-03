@@ -1,5 +1,5 @@
 ----
-## Native Table - Field Constants
+# Native Table - Field Constants
 
 - `np_node` table
   - [`type`](#node-type) - scene node types include camera, glyph, grid or link.
@@ -160,23 +160,41 @@
 
 ***
 
-## Node `tag_mode`
+## Node `tag_mode` for Glyph, Link and Grid
 
-The `tag_mode` sets the active display mode of a node's text tag.  Such as hide/show, font type, size and box style. It is a binary encoded value converted to int32 type in the CSV/DB tables.  The easiest way is to save a scene with the desired `tag_mode` and cut-n-paste the value into your code.
+The `tag_mode` sets the active display mode of a node's text tag.  Such as size, font, box style and hide/show. It is a hex encoded value converted to int32 type in the CSV/DB tables.
 
-The first 2 bytes (Big-Endian) are the size, 3rd byte is font, 4th byte is box style and hide/show.
+The first 2 bytes are the size, 3rd byte is font, 4th byte (least significant) is box style and hide/show.
 
-Here is a couple of useful examples (feel free to cut-n-paste):
+Easiest way is to save a scene with the desired `tag_mode` and cut-n-paste the value into your code, here are a couple examples:
 
-| `tag_mode` int32 | hex | Description |
+| Node `tag_mode` (int32) | Hex (equivalent) | Description |
 | --- | --- | --- |
-| 65536016 | `03E80010` | white text with colored outline, hidden |
-| 65536017 | `03E80011` | white text with colored outline, shown |
-| 65536032 | `03E80020` | node colored text (no outline), hidden (default) |
-| 65536033 | `03E80020` | node colored text (no outline), shown |
-| 129695776 | `07BB0020` | approx 2X size, node colored text (no box outline), shown |
-| 129696017 | `07BB0111` | approx 2X size, white text with colored outline, bold font, shown |
+| 65536016 | `0x03E80010` | white text & colored outline, hidden |
+| 65536017 | `0x03E80011` | white text & colored outline, shown |
+| 65536032 | `0x03E80020` | node colored text (no outline), hidden (default) |
+| 65536033 | `0x03E80020` | node colored text (no outline), shown |
+| 129695776 | `0x07BB0020` | 2X size, node colored text (no outline), shown |
+| 129696017 | `0x07BB0111` | 2X size, white text & colored outline, bold font, shown |
 
 See the cheatsheet (press '?' key) to modify text tags.
 
-Lastly, each camera has its own (global) tag properites which control size ('Z' key) and proportional scale mode ('Alt+Z' key).
+Lastly, each camera has it's own (global) tag properites which control size ('Z' key) and proportional scale mode ('Alt+Z' key).
+
+
+***
+
+## (Global) Node `tag_mode` for Camera
+
+Camera node `tag_mode` sets the global tag display mode (per camera).  Such as relative size and hide/show **ALL**. It is a hex encoded value converted to int32 type in the CSV/DB tables (same as other nodes above).
+
+Here are the key mode examples (same scale factor):
+
+| Camera `tag_mode` (int32) |  Hex (equivelant) | Description  |
+| --- | --- | --- |
+| 65536032 | 03E80020 | Hide All |
+| 65536033 | 03E80021 | Fixed size (relative to the screen) |
+| 65536034 | 03E80022 | Glyph scale (billboard style) |
+| 65536035 | 03E80023 | Distance scale (logarithmic based on cam distance) |
+
+*The upper 2 bytes are proportional size, across all modes.
