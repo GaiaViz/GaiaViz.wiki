@@ -19,7 +19,7 @@
 ***
 
 ## Node **`type`**
-| Value | Node Type | Description |
+| id | Node Type | Description |
 | --- | --- | --- |
 | 1 | camera| Camera (default scene has 4 cameras) |
 | 5 | glyph | Glyph objects have geometry and topology |
@@ -27,42 +27,54 @@
 | 7 | link | Link between two nodes (glyph and/or grid), use `ratio` for thickness |
 
 ## Node `np_geometry_id` (primitives)
-|Number|Geometry Name| Number|Geometry Name|
-| --- | --- | --- | --- |
-|0 | Cube wireframe|1 | Cube solid|
-|2 | Sphere wireframe|3 | Sphere solid|
-|4 | Conewireframe|5 | Cone solid|
-|6 | Torus wireframe|7 | Torus solid|
-|8 | Dodecahedron wireframe|9 | Dodecahedron solid|
-|10 | Octahedron wireframe|11 | Octahedron solid|
-|12 | Tetrahedron wireframe|13 | Tetrahedron solid|
-|14 | Icosahedron wireframe|15 | Icosahedron solid|
-|16 | Pin solid (order reversed) |17 | Pin wireframe (order reversed) |
-|18 | Cylinder wireframe|19 | Cylinder solid|
-|20 | Square wireframe|21 | Square solid (default Grid shape)|
-| -- | -- | -- | -- |
+| id | Geometry Name |
+| --- | --- |
+| 0 | Cube wireframe |
+| 1 | Cube solid |
+| 2 | Sphere wireframe |
+| 3 | Sphere solid |
+| 4 | Conewireframe |
+| 5 | Cone solid |
+| 6 | Torus wireframe |
+| 7 | Torus solid |
+| 8 | Dodecahedron wireframe |
+| 9 | Dodecahedron solid |
+| 10 | Octahedron wireframe |
+| 11 | Octahedron solid |
+| 12 | Tetrahedron wireframe |
+| 13 | Tetrahedron solid |
+| 14 | Icosahedron wireframe|
+| 15 | Icosahedron solid |
+| 16 | Pin solid (order reversed) |
+| 17 | Pin wireframe (order reversed) |
+| 18 | Cylinder wireframe |
+| 19 | Cylinder solid |
+| 20 | Square wireframe |
+| 21 | Square solid (default Grid shape) |
+| -- | -- |
 |10000+ | 3D model in `User\_Global_\models` |
 
 
 ## Node `np_topo_id`
-| Name | Number | Description |
+| id | Name | Description |
 | --- | --- | --- |
-| 1 | Cube | has six `subspace` (0-5) coord systems, one for each facet of the cube |
+| 1 | Cube | facets are individual `subspace` (0-5) coord systems |
 | 2 | Sphere | GIS coords compatible with KML, surface is `translate_z` = 0.0 |
 | 3 | Torus | donut shape with inner and outer radius `ratio`|
 | 4 | Cylinder | cylindrical coords |
 | 5 | Pin | default root glyph shaped as icecream cone, `translate_x` is height | 
 | 6 | Rod | cylinder shape, but coords similar to pin but does not scale children | 
 | 7 | Point | similar to Sphere topo, but center is `translate_z` = 0.0 vs surface |
-| 8 | Plane | 3D cartesian coords and does not scale children |
-| 9 | Zcube | Each cube face is a topo 'subspace' 0-5 |
-| 10 | Zsphere | spherical coords with z scaling |
-| 11 | Ztorus | default branchLevel = 1 attached to glyph |
-| 12 | Zcylinder | cylindrical coords |
-| 13 | Zrod | topo rod that orients itself to world coords |
-| 14 | Spiral | morphs from torus to conical spiral |
-| 15 | Video | video sequence (Edge-AI) |
+| 8 | Plane | 3D cartesian coords and scale does not affect children size |
+| 9 | Zcube | akin to Cube topo, but with zero surface offset from center |
+| 10 | Zsphere | akin to KML coords but with `translate_z` = 0.0 at center point |
+| 11 | Ztorus | akin to a torus with zero thickness, despite how it is drawn  |
+| 12 | Zcylinder | akin to cylindrical coords but with radius = 0.0 |
+| 13 | Zrod | akin to Zcylinder but scale does not affect scale/size of children |
+| 14 | Spiral | a conical spiral with params for inner/outer radius and height |
+| 15 | Video | running time-lapse of video sequence (Edge-AI) |
 
+*The grids (topo = plane) and most Z-topo types do NOT affect children size (`scale_x/y/z`). But they DO affect the children's `translate_x/y/z` position. This allows for compacting/expanding the relative position (eg. height) of distributed (root) nodes on a grid or Z-topo type.
 
 ## Node **`np_palette_id`**
 
@@ -107,28 +119,29 @@
 ## Node **`np_color_id`**
 
 - Most palettes are smooth gradients with `np_color_id ` range of 0-127.
-- `np_palette_id` = 0 is 20 distinct colors as shown below.
-  - `np_palette_id` = 1 is inverted, eg. Red's RGB inverse is `0,255,255`.
+- However, the default `np_palette_id` = 0 is 20 distinct colors shown below:
 
 | Value | RGB | Color |
 | --- | --- | --- |
-| 0 | 50,101,101 | default grey |
-| 1 | 0,255,0 | green |
-| 2 | 255,0,0 | red |
-| 3 | 0,0,255 | blue |
-| 4 | 255,255,0 | yellow |
-| 5 | 152,0,255 | purple |
-| 6 | 255,168,0 | gold |
-| 7 | 0,255,255 | cyan |
-| 8 | 255,0,255 | magenta |
-| 9 | 0,153,0 | dark green |
-| 10 | 185,153,102 | tan |
-| 11 | 255,180,255 | pink pearl |
-| 12 | 0,152,255 | sky blue |
-| 13 | 185,255,0 | lime green |
-| 14 | 152,0,0 | blood red |
-| 15 | 127,127,127 | grey |
-| 16 | 127,127,255 | lavendar |
-| 17 | 197,82,0 | rust |
-| 18 | 0,0,0 | black |
-| 19 | 255,255,255 | white |
+| 0 | 50,101,101 | Caribbean current (default) |
+| 1 | 0,255,0 | Green |
+| 2 | 255,0,0 | Red |
+| 3 | 0,0,255 | Blue |
+| 4 | 255,255,0 | Yellow |
+| 5 | 152,0,255 | Electric violet |
+| 6 | 255,168,0 | Orange (web) |
+| 7 | 0,255,255 | Cyan |
+| 8 | 255,0,255 | Fuchsia (magenta) |
+| 9 | 0,153,0 | Forest Green |
+| 10 | 185,153,102 | Lion (gold) |
+| 11 | 255,180,255 | Mauve (pink pearl) |
+| 12 | 0,152,255 | Dodgers blue (sky blue) |
+| 13 | 185,255,0 | Lime |
+| 14 | 152,0,0 | Penn red (dark red) |
+| 15 | 127,127,127 | Gray (grey) |
+| 16 | 127,127,255 | Tropical indigo (lavendar) |
+| 17 | 197,82,0 | Tawny (rust) |
+| 18 | 0,0,0 | Black |
+| 19 | 255,255,255 | White |
+
+*Color names based on: https://coolors.co with some (alternate names).
