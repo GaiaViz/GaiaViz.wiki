@@ -197,4 +197,4 @@ Here are the key mode examples (same scale factor):
 | 65536034 | 03E80022 | Glyph scale (billboard style) |
 | 65536035 | 03E80023 | Distance scale (logarithmic based on cam distance) |
 
-*The upper 2 bytes are proportional size, across all modes.
+*The upper 2 bytes are a global scale factor (proportional size), across all modes.
