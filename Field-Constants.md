@@ -2,10 +2,10 @@
 ## Native Table - Field Constants
 
 - `np_node` table
-  - [`type`](#node-type-constants) - scene node types include camera, glyph, grid or link.
-  - [`np_topo_id`](#node-np_geometry_id-primitives) - glyph's topological space (child coordinate space).
+  - [`type`](#node-type) - scene node types include camera, glyph, grid or link.
+  - [`np_topo_id`](#node-np_topo_id) - glyph's topological space (child coordinate space).
     - Topology and Geometry are not the same and set separately!
-  - [`geometry_id`](#node-np_topo_id) - shape drawn (hard-coded primitive or 3D model).
+  - [`geometry_id`](#node-np_geometry_id-primitives) - shape drawn (hard-coded primitive or 3D model).
   - [`np_palette_id`](#node-np_palette_id) - color palette used by the node.
     - [`np_color_id`](#node-np_color_id) - color index within the palette.
   - [`tag_mode`](#node-tag_mode) - (encoded) text tag display attributes: hide/show, font, size, box style.
