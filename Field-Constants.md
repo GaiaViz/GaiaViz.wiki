@@ -131,6 +131,7 @@
 
 - Most palettes are smooth gradients with `np_color_id ` range of 0-127.
 - However, the default `np_palette_id` = 0 is 20 distinct colors as shown below:
+- TIP: If node 'color_r/g/b' are all 0, then they are (auto) set based on `np_palette_id` and `np_color_id`.
 
 | Value | RGB | Color |
 | --- | --- | --- |
@@ -162,13 +163,11 @@
 
 ## Node `tag_mode`
 
-The `tag_mode` sets the active display mode of a node's text tag.  Such as size, font, box style and hide/show. It is a hex encoded value converted to int32 type in the CSV/DB tables.
-
-The first 2 bytes are the size, 3rd byte is font, 4th byte (least significant) is box style and hide/show.
+The `tag_mode` sets the active display mode of a node's text tag (size, font, box style and hide/show). It is a hex encoded value stored as int32. The upper 2 byte word is size, 3rd byte is font, 4th byte (least significant) is box style and hide/show.
 
 Easiest way is to save a scene with the desired `tag_mode` and cut-n-paste the value into your code, here are a couple examples:
 
-### Example for Glyph, Link and Grid
+### Tag for Glyph, Link and Grid
 
 | Node `tag_mode` (int32) | Hex (equivalent) | Description |
 | --- | --- | --- |
@@ -181,9 +180,13 @@ Easiest way is to save a scene with the desired `tag_mode` and cut-n-paste the v
 
 ***
 
-Each camera has it's own (global) tag properites which control size ('Z' key) and proportional scale mode ('Alt+Z' key).
+### Global Tag Scale Factor
 
-### Example for Camera (Global Scale Factor) 
+Each camera has a global tag scale factor and scale mode stored in the cam's `tag_mode`.
+
+The settings can be modified with the 'Z' key when in `mode: Cam` 
+- 'Z' key increases the size factor (Shift+Z to decrease).
+- 'Alt+Z' key sets the scale mode (see below).
 
 | Camera `tag_mode` (int32) |  Hex (equivelant) | Description  |
 | --- | --- | --- |
