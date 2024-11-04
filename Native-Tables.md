@@ -1,5 +1,3 @@
-#### - DRAFT in progress! -
-
 _**All you need is a node table to create a scene!**_
 
 ----
@@ -71,7 +69,7 @@ The **np_node** table (ie: [dataset]_np_node.csv) is a snapshot of the entire sc
 The **np_node** table also stores velocity rates that result in animation. However, the data that changes over time (per cycle) is stored in the **np_track** tables and mapped by the **np_ch** table, wich tracks assigned using **np_ch_in_id** and **np_ch_output** fields.
 
 Also see:
-- [Field Constants](Field-Constants#np_node-table) - Description of specific field values.
+- [Node Field Constants](Node-Field-Constants) for specific field values (`type`, `np_topo_id`, `np_color_id`).
 
 | field_name | type | description |
 | ----- | ---- | :---------- |
