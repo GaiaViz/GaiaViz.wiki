@@ -24,7 +24,7 @@ Also see [Native Tables - np_node](Native-Tables#np_node) for all fields and ove
 
 ***
 
-## `np_geometry_id` (primitives)
+## `np_geometry_id`
 | id | Geometry Name |
 | --- | --- |
 | 0 | Cube wireframe |
@@ -52,7 +52,7 @@ Also see [Native Tables - np_node](Native-Tables#np_node) for all fields and ove
 | -- | -- |
 |10000+ | 3D model in `User\_Global_\models` |
 
-*3D model files start at `np_geometry_id` = 10000, lower numbers reserved for built-in geometries.
+*3D model files start at `np_geometry_id` = 10000, lower numbers reserved for built-in primitives.
 
 ***
 
