@@ -4,17 +4,19 @@ _**All you need is a node table to create a scene!**_
 
 The datascape is stored as a set of 'native tables' in CSV format.  You can create a scene within the app or generate the tables using external tools (eg. Python, PHP, R, etc.)
 
-Global attributes:
-- [**np_globals**](Native-Tables#np_globals) - User settings (GUI layout, OSC ports...)
-- [**np_preset**](Native-Tables#np_preset) - Quick access datasets name and path (1, 2 & 3 key).
-
 Hyperglyph Datascape (Topological Scene Graph with Links):
 - [**np_node**](Native-Tables#np_node) - Node params define hierarchy, geometry, color, etc.
   - [Tree Hierarchy & Links](Native-Tables#tree-hierarchy--links)
   - [Coordinates](Native-Tables#coordinates)
 - [**np_tag**](Native-Tables#np_tag) - Tags (aka labels) can reference a URL, File or App.
-- [**np_chmap**](Native-Tables#np_chmap) - Channel Map wires track data to node attributes.
-- [**np_track**](Native-Tables#np_track) - Track data (animation).
+
+Animation:
+- [**np_ch-map**](Native-Tables#np_ch-map) - Channel Map wires track data to node attributes.
+- [**np_ch-tracks**](Native-Tables#np_ch-tracks) - Track data (animation).
+
+Global attributes:
+- [**np_globals**](Native-Tables#np_globals) - User settings (GUI layout, OSC ports...)
+- [**np_preset**](Native-Tables#np_preset) - Quick access datasets name and path (1, 2 & 3 key).
 
 Also see:
 - [**CSV Conventions**](CSV-Conventions)
@@ -182,7 +184,7 @@ Also see:
 For usage and (title) formatting see [Text Tags](Text-Tags).
 
 ----
-### np_chmap
+### np_ch-map
 
 | Field | Type | Description |
 | ----- | ---- | :---------- |
@@ -194,7 +196,7 @@ For usage and (title) formatting see [Text Tags](Text-Tags).
 | **record_id** | int | same as in node table |
 
 ----
-### np_track
+### np_ch-tracks
 
 | Field | Type | Description |
 | ----- | ---- | :---------- |
