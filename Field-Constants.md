@@ -1,24 +1,19 @@
 ----
-# Native Table - Field Constants
+# Node Table - Field Constants
 
-- `np_node` table
-  - [`type`](#node-type) - scene node types include camera, glyph, grid or link.
-  - [`np_topo_id`](#node-np_topo_id) - glyph's topological space (child coordinate space).
-    - Topology and Geometry are not the same and set separately!
-  - [`geometry_id`](#node-np_geometry_id-primitives) - shape drawn (hard-coded primitive or 3D model).
-  - [`np_palette_id`](#node-np_palette_id) - color palette used by the node.
-    - [`np_color_id`](#node-np_color_id) - color index within the palette.
-  - [`tag_mode`](#node-tag_mode) - (encoded) text tag display attributes: hide/show, font, size, box style.
-  - Also see [Native Tables](Native-Tables#np_node) for node scene graph overview.
-- `np_globals` table
-  - fullscreen
-  - `menu_mode`
-- `np_ch-map`table
+- [`type`](#node-type) - scene node types include camera, glyph, grid or link.
+- [`np_topo_id`](#node-np_topo_id) - glyph's topological space (child coordinate space).
+  - Topology and Geometry are not the same and set separately!
+- [`geometry_id`](#node-np_geometry_id-primitives) - shape drawn (hard-coded primitive or 3D model).
+- [`np_palette_id`](#node-np_palette_id) - color palette used by the node.
+  - [`np_color_id`](#node-np_color_id) - color index within the palette.
+- [`tag_mode`](#node-tag_mode) - (encoded) text tag display attributes: hide/show, font, size, box style.
 
+Also see [Native Tables - np_node](Native-Tables#np_node) for all fields and overview.
 
 ***
 
-## Node **`type`**
+## **`type`**
 | id | Node Type | Description |
 | --- | --- | --- |
 | 1 | camera| Camera (default scene has 4 cameras) |
@@ -29,7 +24,7 @@
 
 ***
 
-## Node `np_geometry_id` (primitives)
+## `np_geometry_id` (primitives)
 | id | Geometry Name |
 | --- | --- |
 | 0 | Cube wireframe |
@@ -61,7 +56,7 @@
 
 ***
 
-## Node `np_topo_id`
+## `np_topo_id`
 | id | Name | Description |
 | --- | --- | --- |
 | 1 | Cube | facets are individual `subspace` (0-5) coord systems |
@@ -85,7 +80,7 @@
 
 ***
 
-## Node **`np_palette_id`**
+## **`np_palette_id`**
 
 - Press '7' key to see a viz of all palettes.
 - The first two palettes (`np_palette_id` = 0 and it's inverse id = 1) are a set of 20 distinct colors.
@@ -127,7 +122,7 @@
 
 ***
 
-## Node **`np_color_id`**
+## **`np_color_id`**
 
 - Most palettes are smooth gradients with `np_color_id ` range of 0-127.
 - However, the default `np_palette_id` = 0 is 20 distinct colors as shown below:
@@ -161,7 +156,7 @@
 
 ***
 
-## Node `tag_mode`
+## `tag_mode`
 
 The `tag_mode` sets the active display mode of a node's text tag (size, font, box style and hide/show). It is a hex encoded value stored as int32. The upper 2 byte word is size, 3rd byte is font, 4th byte (least significant) is box style and hide/show.
 
@@ -197,3 +192,6 @@ The settings can be modified with the 'Z' key when in `mode: Cam`
  the cheatsheet (press '?' key) manually modify text tags.
 
 *The upper 2 bytes are a global scale factor (proportional size), across all modes.
+
+----
+TODO: Add docs for `np_globals` and `np_ch-map` field values.
