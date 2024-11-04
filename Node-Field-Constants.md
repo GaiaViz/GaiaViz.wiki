@@ -1,5 +1,5 @@
 ----
-# Node Table - Field Constants
+# Node Table Field Constants
 
 - [`type`](#node-type) - scene node types include camera, glyph, grid or link.
 - [`np_topo_id`](#node-np_topo_id) - glyph's topological space (child coordinate space).
@@ -9,7 +9,7 @@
   - [`np_color_id`](#node-np_color_id) - color index within the palette.
 - [`tag_mode`](#node-tag_mode) - (encoded) text tag display attributes: hide/show, font, size, box style.
 
-Also see [Native Tables - np_node](Native-Tables#np_node) for all fields and overview.
+Also see [Native Tables - np_node](Native-Tables#np_node) for description of all fields and scene graph overview.
 
 ***
 
