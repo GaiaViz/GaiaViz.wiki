@@ -8,7 +8,7 @@ There is no 'standard' CSV format, hence we define ours here!
 > [!NOTE]
 > HINT: Verify the **raw text formatting** with a text editor such as '**notepad.exe**' (MSW) or '**textedit**' (OSX).
 
-We use **CSV** (Comma Separated Values) files to load and save our datascapes. You edit these files using a spreadsheet program (LibreOffice), database (MySQL) or programatically (Python). But be careful to export as described below.
+We use **CSV** (Comma Separated Values) files to load and save our datascapes. You can edit these files using a spreadsheet program (LibreOffice/Excel), database (MySQL/PostgreSQL) or programatically (Python/PHP). But be careful to export as [described below](CSV-Conventions#libreoffice---export-csv).
 
 ----
 ### CSV Formating
@@ -59,7 +59,7 @@ We use **CSV** (Comma Separated Values) files to load and save our datascapes. Y
     - Empty value (nothing at all) in a field is okay.
 
 ----
-### LibreOffice 'Save As' -> 'Export Text File'
+### LibreOffice - Export CSV
 
 1) File -> Save As
   - Save as type: `Text CSV (*.csv)`
@@ -77,7 +77,7 @@ Settings:
 - '[x] Save cell content as shown'
 - '[x] Quote all text cells'
 
-Note that LibreOffice will automatically add the double quotes `""` for quotes that are within a string.
+Note that LibreOffice will automatically add the nested pairs of double quotes `""` for quotes that are within a string.
 
 ----
 For a general discussion on CSV formats see "Towards standardization" on wikipedia CSV page:
