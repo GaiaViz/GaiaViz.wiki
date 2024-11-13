@@ -1,8 +1,8 @@
 Related to:
 - [User Commands](User-Commands#text-tag-console)
 - [Native Tables](Native-Tables)
-  - [np_tag](Native-Tables#np_tag)
-  - [np_node](Native-Tables#np_node)
+  - [`np_tag`](Native-Tables#np_tag)
+  - [`np_node`](Native-Tables#np_node)
     - [Node Field Constants - `tag_mode`](Node-Field-Constants#tag_mode)
 
 ***
