@@ -1,8 +1,9 @@
 Related to:
 - [User Commands](User-Commands#text-tag-console)
 - [Native Tables](Native-Tables)
-  - [np_node](Native-Tables#np_node)
   - [np_tag](Native-Tables#np_tag)
+  - [np_node](Native-Tables#np_node)
+    - [Node Field Constants - `tag_mode`](Node-Field-Constants#tag_mode)
 
 ***
 
@@ -56,7 +57,9 @@ The '**Text Tag**' tool lets you manually create and modify tags:
   - Local files are opened using the default OS app (using the OS command line 'start [URL/filepath]').
   - URL's are opened by the default OS browser (using the default URL path with record_id or a custom URL).
 
-#### Tag format as URL or Filepath:
+#### URL path Tags
+
+Tags can be formatted as URL or Filepath:
 
 - URL tag formats in the GUI:
   - `www.gaiaviz.com`
@@ -74,6 +77,9 @@ The '**Text Tag**' tool lets you manually create and modify tags:
   - `<a href=""GaiaViz.exe" -f User/proto/proto-Example_npe.bat">Load proto-Example dataset</a>`
     - Extra set of double quotes around 'GaiaViz.exe' is MSW syntax (and required).
 
-#### All other tags (that are **NOT** formatted as a filepath nor URL):
+#### Regular Tags
+
+All other tags (that are **NOT** formatted as a filepath nor URL):
+
 - Will open in the browser with the default '**np_browser**' path defined in the '**globals**' table with the '**record_id**' appended, (allows for full record retrieval using a database driven website), ie:
   - `http://gaiaviz.com/docs/id.html?id=42`
