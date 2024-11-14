@@ -52,10 +52,10 @@ We use **CSV** (Comma Separated Values) files to load and save our datascapes. Y
 ----
 ### Python - CSV Writing
 
-- Explicitly format the fields:
-  - Force double quotes around strings.
-  - Ascert floats are floats and that integers are integers.
-    - Do NOT allow non-numeric values in a numbers column (eg. `nan`).
+- Explicitly format the field types:
+  - Ascert double quotes around strings.
+  - Ascert floats are floats and that integers are integers (42 is an integer, 42.0 is a float).
+    - Do NOT allow non-numeric values in a numbers column (eg. `nan` or `inf`).
     - Empty value (nothing at all) in a field is okay.
 
 ----
