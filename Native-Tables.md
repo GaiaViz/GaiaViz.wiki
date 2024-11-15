@@ -9,8 +9,8 @@ Scene Graph
 - [**np_asset**](Native-Tables#np_asset) - Name and paths for texture maps and 3D models.
 
 Animation:
-- [**np_ch-map**](Native-Tables#np_ch-map) - Channel Map wires track data to node attributes.
-- [**np_ch-tracks**](Native-Tables#np_ch-tracks) - Track data (animation).
+- [**np_ch-map**](Native-Tables#np_ch-map--np_ch-track) - Channel Map wires track data to node attributes.
+- [**np_ch-tracks**](Native-Tables#np_ch-map--np_ch-track) - Track data (animation).
 
 Global attributes:
 - [**np_globals**](Native-Tables#np_globals) - User settings (GUI layout, OSC ports...)
@@ -35,35 +35,33 @@ A good way to get familiar with the table structure is to create a simple scene 
 ----
 ### np_node
 
-The **np_node** table (ie: [dataset]_np_node.csv) is a snapshot of the entire scene geometry.  It contains all information needed to represent the spatial characteristics of the scene at the specific moment the file is generated.  However, some global parameters are not stored in the file, such as window position, Alpha Mode (transparency type), and grid spacing....
-
-The **np_node** table also stores velocity rates that result in animation. However, the data that changes over time (per cycle) is stored in the **np_track** tables and mapped by the **np_ch** table, wich tracks assigned using **np_ch_in_id** and **np_ch_output** fields.
+The **np_node** table ([dataset]_np_node.csv) is a snapshot of the entire scene graph.  It contains all information needed to represent the spatial characteristics of the 3D scene at the specific moment the file is generated. This includes velocity trajectories (eg. `rotate_rate_z`), but NOT track animation (stored in [`np_ch-map` & `np_ch-track`](Native-Tables#np_ch-map--np_ch-track) tables).
 
 Also see:
-- [Node Field Constants](Node-Field-Constants) for specific field values (`type`, `np_topo_id`, `np_color_id`).
+- [Node Field Descriptions](Node-Field-Constants) ellaborates on specific field values: `type`, `np_topo_id`, `np_color_id`, etc.
 
 | field_name | type | description |
 | ----- | ---- | :---------- |
-| **np_node_id** | int | The **primary key** (row id) for this table. Used by 'parent_id' and 'child_id' for graph relationships. |
-| **type** | int | Node type - camera, grid, pin, etc... (see key table). |
-| **np_data_id** | int | Auxillary node specific data, defined by the node type. |
+| **np_node_id** | int | Referenced by `np_parent_id` for hierarchy and `np_child_id` for links. |
+| **type** | int | Node type - camera, grid, glyph, link, etc. |
+| **np_data_id** | int | Reserved (auxillary table id for node specific data). |
 | **selected** | int | Selection set status, 1 if part of active set, 0 if not. |
-| **parent_id** | int | This nodes parent np_node_id, 0 for main root grid. |
+| **parent_id** | int | Node's parent `np_node_id` (tree hierarchy, link A-End, root grid = 0). |
 | **branch_level** | int | All grids are level = 0 with attached root nodes starting at level = 1. |
-| **child_id** | int | For links, defines the B-end (**np_node_id**). |
+| **child_id** | int | Link's B-end `np_node_id`. |
 | **np_tag_id** | int | Not yet implemented (intended to replace record_id for matching tags). |
 | **np_palette_id** | int | Color palette, which is indexed by np_color_id. |
-| **np_ch_in_id** | int | Channel input (tracks) **foreign key** to [**np_ch** table](Native-Tables#np_ch). |
-| **np_ch_out_id** | int | Channel output (tracks), not yet implemented. |
-| **ch_sync_time** | int | Last track row read by channel input (**np_ch_in_id**). |
-| **np_palette_id_alt** | int | Alternate **np_palette_id**, (eg. grid lines color). |
-| **np_color_id_alt** | int | Alternate **np_color_id**, (eg. grid lines color). |
-| **aux_a_x** | float | Node auxillary (custom) data, used for grid spacing. |
-| **aux_a_y** | float | Node auxillary (custom) data, used for grid spacing. |
-| **aux_a_z** | float | Node auxillary (custom) data, used for grid spacing. |
-| **aux_b_x** | float | Node auxillary (custom) data. |
-| **aux_b_y** | float | Node auxillary (custom) data. |
-| **aux_b_z** | float | Node auxillary (custom) data. |
+| **np_ch_in_id** | int | Channel input (maps tracks) defined by [**`np_ch-map`**](Native-Tables#np_ch-map--np_ch-track) table. |
+| **np_ch_out_id** | int | Reserved (channel output to tracks). |
+| **ch_sync_time** | int | Reserved (time offset to synchronize channel tracks). |
+| **np_palette_id_alt** | int | Alternate `np_palette_id`, (eg. grid lines color). |
+| **np_color_id_alt** | int | Alternate `np_color_id`, (eg. grid lines color). |
+| **aux_a_x** | float | Node `type` specific data, used for grid spacing. |
+| **aux_a_y** | float | Node `type` specific ddata, used for grid spacing. |
+| **aux_a_z** | float | Node `type` specific ddata, used for grid spacing. |
+| **aux_b_x** | float | Node `type` specific ddata. |
+| **aux_b_y** | float | Node `type` specific ddata. |
+| **aux_b_z** | float | Node `type` specific ddata. |
 | **color_alpha_alt** | ubyte | Alternate color alpha value, (eg. grid lines). |
 | **rotate_vec_x** | float | Reserved. |
 | **rotate_vec_y** | float | Reserved. |
@@ -72,9 +70,9 @@ Also see:
 | **scale_x** | float | Node scale x-axis, (negative value will invert geometry). |
 | **scale_y** | float | Node scale y-axis. |
 | **scale_z** | float | Node scale z-axis. |
-| **translate_x** | float | Local longitude position relative to parent topo (KML coordinates). |
-| **translate_y** | float | Local latitude position relative to parent topo (KML coordinates). |
-| **translate_z** | float | Local height position relative to parent topo (normalized with lat/long). |
+| **translate_x** | float | Longitude position (relative to parent topo in KML coordinates). |
+| **translate_y** | float | Latitude position (KML). |
+| **translate_z** | float | Height (normalized unit vector at equator, non-KML altitude). |
 | **tag_offset_x** | float | Offsets tag position relative to it's node. |
 | **tag_offset_y** | float | ... |
 | **tag_offset_z** | float | ... |
@@ -97,14 +95,14 @@ Also see:
 | **np_geometry_id** | int | Geometry index, hard-coded primitive or a loaded 3D model. |
 | **line_width** | float | Wireframe thickness. |
 | **point_size** | float | Point size. |
-| **ratio** | float | Ration of torus (inner/outer radius) and rod (thickness). |
-| **np_color_id** | int | Color index used with [**np_palette** table](Native-Tables#np_palette). |
+| **ratio** | float | Ratio of torus (inner/outer radius), also rod or link width. |
+| **np_color_id** | int | Color index within the `np_palette_id` table. |
 | **color_r** | ubyte | Red (RGBA) color componet. |
 | **color_g** | ubyte| Green (RGBA) color componet. |
 | **color_b** | ubyte | Blue (RGBA) color componet. |
 | **color_a** | ubyte | Alpha transparency (RGBA) component. |
 | **color_fade** | int | Reserved. |
-| **np_texture_id** | int | Texture map index, see [**np_texture**](Native-Tables#np_texture). |
+| **np_texture_id** | int | Texture map index, see [**np_asset** table](Native-Tables#np_asset). |
 | **hide** | int | Hides the node. |
 | **freeze** | int | Freezes node animation and locks editing. |
 | **np_topo_id** | int | Topology applied to nodes children. |
@@ -133,11 +131,11 @@ Also see:
 | **segments_x** | int | Geometries (grid or wireframe) segment count. |
 | **segments_y** | int | ... |
 | **segments_z** | int | Vertical segments and grid layers. |
-| **tag_mode** | int | Text tag attributes (size, font, outline...) encoded in binary and converted to decimal. |
-| **np_format_id** | int | External record format conversion **foreign key** to [**np_format** map](Native-Tables#np_format). |
-| **np_table_id** | int | External table map **foreign key** to [**np_table** map](Native-Tables#np_table). |
-| **record_id** | int64 | External record (row) identifier used with [**np_table** map](Native-Tables#np_table). |
-| **size** | int | Size in bytes of the node C-struct, does not include auxillary data (currently 420). |
+| **tag_mode** | int | Text tag style (font, size, hide...) encoded integer. |
+| **np_format_id** | int | Reserved. |
+| **np_table_id** | int | External table identifier (used to match tags). |
+| **record_id** | int64 | External table record (row) identifier (used to match tags). |
+| **size** | int | Node size in memory (currently 420 bytes). |
 
 ----
 ### np_tag
@@ -215,8 +213,12 @@ A single channel can map multiple tracks to a single node. In example, move a no
 ----
 ### **`np_asset`**
 
-`np_texture_id`
+Tracks location of assets (file name and path) and maps them to node table identifiers (`np_geometry_id` and `np_texture_id`).
 
+----
+### **`np_preset`**
+
+Stores the path to quickload preset datasets (1, 2 and 3 key).
 
 ----
 ### np_globals
