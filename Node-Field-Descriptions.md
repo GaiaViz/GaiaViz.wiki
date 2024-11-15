@@ -1,15 +1,16 @@
 ----
 ## **`np_node`** Table Field Constants
 
-- [`type`](#node-type) - scene node types include camera, glyph, grid or link.
-- [`np_topo_id`](#node-np_topo_id) - glyph's topological space (child coordinate space).
+- [`type`](#type) - scene node types include camera, glyph, grid or link.
+- [`np_topo_id`](#np_topo_id) - glyph's topological space (child coordinate space).
   - Topology and Geometry are not the same and set separately!
-- [`geometry_id`](#node-np_geometry_id-primitives) - shape drawn (hard-coded primitive or 3D model).
-- [`np_palette_id`](#node-np_palette_id) - color palette used by the node.
-  - [`np_color_id`](#node-np_color_id) - color index within the palette.
-- [`tag_mode`](#node-tag_mode) - (encoded) text tag display attributes: hide/show, font, size, box style.
+- [`geometry_id`](#np_geometry_id) - shape drawn (hard-coded primitive or 3D model).
+- [`np_palette_id`](#np_palette_id) - color palette used by the node.
+  - [`np_color_id`](#np_color_id) - color index within the palette.
+- [`tag_mode`](#tag_mode) - (encoded) text tag display attributes: hide/show, font, size, box style.
 
-Also see [Native Tables - np_node](Native-Tables#np_node) for description of all fields and scene graph overview.
+Also see:
+- [Native Tables - np_node](Native-Tables#np_node) for complete list of all fields (and overview of table relationships).
 
 ***
 
@@ -136,7 +137,7 @@ Also see [Native Tables - np_node](Native-Tables#np_node) for description of all
 | 3 | 0,0,255 | Blue |
 | 4 | 255,255,0 | Yellow |
 | 5 | 152,0,255 | Electric violet |
-| 6 | 255,168,0 | Orange (web) |
+| 6 | 255,168,0 | Orange |
 | 7 | 0,255,255 | Cyan |
 | 8 | 255,0,255 | Fuchsia (magenta) |
 | 9 | 0,153,0 | Forest Green |
