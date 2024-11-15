@@ -1,14 +1,12 @@
-_**All you need is a node table to create a scene!**_
+The datascape is stored as a set of 'Native Tables' in CSV format.  You can manually create a scene within the app or programatically generate the tables using external tools (eg. Python, PHP, R, etc.)
+
+_**A node table is the only table required to create a scene!**_
 
 ----
-
-The datascape is stored as a set of 'native tables' in CSV format.  You can create a scene within the app or generate the tables using external tools (eg. Python, PHP, R, etc.)
-
-Hyperglyph Datascape (Topological Scene Graph with Links):
-- [**np_node**](Native-Tables#np_node) - Node params define hierarchy, geometry, color, etc.
-  - [Tree Hierarchy & Links](Native-Tables#tree-hierarchy--links)
-  - [Coordinates](Native-Tables#coordinates)
-- [**np_tag**](Native-Tables#np_tag) - Tags (aka labels) can reference a URL, File or App.
+Scene Graph
+- [**np_node**](Native-Tables#np_node) - Cameras, grids, and hyperglyph trees with links.
+- [**np_tag**](Native-Tables#np_tag) - Text Tag (node labels) can open a URL, File or App.
+- [**np_asset**](Native-Tables#np_asset) - Name and paths for texture maps and 3D models.
 
 Animation:
 - [**np_ch-map**](Native-Tables#np_ch-map) - Channel Map wires track data to node attributes.
@@ -33,35 +31,6 @@ Each dataset has it's own (unique) folder named for the dataset, typically locat
 There is also a `'User/_Global_/'` folder that contains (shared) assets loaded at app launch (images, 3D models, and initial user environment). Note that it is possible to merge scenes from multiple datasets.
 
 A good way to get familiar with the table structure is to create a simple scene with a couple of nodes, save it (press 'K' key) and then try changing a few attributes by editing the file '**[dataset]_np_node.csv**' using a spreadsheet program.  Then load your modified node table ('L' key) to see your changes.
-
-----
-### np_globals
-
-_Good luck understanding it, just know the last parameter sets the value!_
-
-The **np_globals** table stores the user environment, such as the GUI layout and network connections (OSC port/IP).  
-
-| Field | Type | Description |
-| ----- | ---- | :---------- |
-| **np_globals_id** | int | The **primary key** (row id) for this table. |
-| **map_path** | char | Root data type (ie: np_gl, np_mouse, np_mouse). |
-| **item_id** | int | Data instance (which window, mouse, DB, etc.) |
-| **element** | char | The data item's (sub-member) element. |
-| **type** | char | The **value** data type (using OSC syntax). |
-| **permisions** | int | Reserved. |
-| **name** | char | UI name. |
-| **desc** | char | UI description. |
-| **value** | char | The elements value formatted as a CSV string (set). |
-
-Example rows for globals table:
-
-```
-1,"np_gl",1,"alpha_mode","i",0,"","","1"
-...
-4,"np_gl",1,"window_size_xy","ii",0,"","","964,565"
-...
-19,"np_browser",1,"url","s",0,"","","https://gaiaviz.com/docs/id.html?id="
-```
 
 ----
 ### np_node
@@ -217,194 +186,6 @@ Links have two ends, the A-end is defined by **parent_id** and the B-end is defi
 
 The table read process is agnostic to record order. Orphan nodes (child nodes that precede their parent) are sorted and attached after reading the entire file (or discarded if no parent exists).
 
-#### np_node_id
-
-The **np_node_id** field is used to build the topo tree hierarchy and is unique within the table (and scene). 
-
-In general, (most) nodes create a new object on import and are re-assigned ID's.  Two exceptions are the primary main camera and main grid which are never re-created, but are updated. All others nodes are assigned session unique IDs.  Which means that you can merge multiple datasets.
-
-Note that if you save a file, then read it back in, delete and/or add some nodes, then re-save, you will get a different set of IDs. To keep track of nodes over multiple sessions, use **record_id** (with **np_table_id**). 
-
-`parent_id`
-
-The parent ID determines the tree hierarchy.  Root-Nodes are set to zero, all child nodes must specify the 'parent_id', which is the only parameter used to build the hierarchy.
-
-`child_id`
-
-The **child_id** has two uses:
- - It specifies which branch was last traversed (for user navigation behavior).
- - For links, it defines the **B-end**, for details see node [**type = link**](Native-Tables#type).
-
-`branch_level`
-
-Root nodes have 'branch_level' = 1. The level increases with each additional child branch, ie: the primary torus (on a default pin) is set to level = 2.  All grids (regardless of location in a hierarchy) have branch_level = 0, which resets their attached root nodes to level 1.
-
-Note that the **branch_level** is automatically set during the import process. Which is to say that the **branch_level** field is simply for convieance when 3rd party tools are used to process the tables.
-
-----
-### Coordinates
-
-- Also see [Topo Coordinates](Topo-Coordinates) for detailed description!
-
-The following table describes the coordinate system for a KML based Sphere in comparison to a Torus. The range for the two are the same, except for translate_y where the Torus has a range of -180 to 180 latitude vs KML -90 to +90 deg. Cube and Grid topo coordinates are the same as a Torus. Latitude values greater then +/- 90 degrees are wrapped onto the Sphere, (causes upside down object.) For detail see 'Topologies & Coordinates' section.
-
-<table width="720" border="1" cellspacing="0" cellpadding="0">
-  <tr>
-    <td><div align="center"><span class="style1">order</span></div></td>
-    <td><div align="center"><span class="style1">field_name</span></div></td>
-    <td><div align="center"><span class="style1">kml_name</span></div></td>
-    <td><div align="center"><span class="style1">kml_lo</span></div></td>
-    <td><div align="center"><span class="style1">kml_hi</span></div></td>
-    <td><div align="center"><span class="style1">torus_lo</span></div></td>
-    <td><div align="center"><span class="style1">torus_hi</span></div></td>
-  </tr>
-  <tr>
-    <td><div align="center"><span class="style1">1</span></div></td>
-    <td><div align="center"><span class="style1">translate_x</span></div></td>
-    <td><div align="center"><span class="style1">longitude</span></div></td>
-    <td><div align="center"><span class="style1">-180</span></div></td>
-    <td><div align="center"><span class="style1">180</span></div></td>
-    <td><div align="center"><span class="style1">-180</span></div></td>
-    <td><div align="center"><span class="style1">180</span></div></td>
-  </tr>
-  <tr>
-    <td><div align="center"><span class="style1">2</span></div></td>
-    <td><div align="center"><span class="style1">translate_y</span></div></td>
-    <td><div align="center"><span class="style1">latitude</span></div></td>
-    <td><div align="center"><span class="style1">-90</span></div></td>
-    <td><div align="center"><span class="style1">90</span></div></td>
-    <td><div align="center"><span class="style1">-180</span></div></td>
-    <td><div align="center"><span class="style1">180</span></div></td>
-  </tr>
-  <tr>
-    <td><div align="center"><span class="style1">3</span></div></td>
-    <td><div align="center"><span class="style1">translate_z</span></div></td>
-    <td><div align="center"><span class="style1">altitude</span></div></td>
-    <td><div align="center"><span class="style1">0</span></div></td>
-    <td><div align="center"><span class="style1">none</span></div></td>
-    <td><div align="center"><span class="style1">none</span></div></td>
-    <td><div align="center"><span class="style1">none</span></div></td>
-  </tr>
-  <tr>
-    <td><div align="center"><span class="style1">4</span></div></td>
-    <td><div align="center"><span class="style1">rotate_y</span></div></td>
-    <td><div align="center"><span class="style1">heading</span></div></td>
-    <td><div align="center"><span class="style1">0</span></div></td>
-    <td><div align="center"><span class="style1">360</span></div></td>
-    <td><div align="center"><span class="style1">0</span></div></td>
-    <td><div align="center"><span class="style1">360</span></div></td>
-  </tr>
-  <tr>
-    <td><div align="center"><span class="style1">5</span></div></td>
-    <td><div align="center"><span class="style1">rotate_x</span></div></td>
-    <td><div align="center"><span class="style1">tilt</span></div></td>
-    <td><div align="center"><span class="style1">0</span></div></td>
-    <td><div align="center"><span class="style1">180</span></div></td>
-    <td><div align="center"><span class="style1">0</span></div></td>
-    <td><div align="center"><span class="style1">180</span></div></td>
-  </tr>
-  <tr>
-    <td><div align="center"><span class="style1">6</span></div></td>
-    <td><div align="center"><span class="style1">rotate_z</span></div></td>
-    <td><div align="center"><span class="style1">roll</span></div></td>
-    <td><div align="center"><span class="style1">-180</span></div></td>
-    <td><div align="center"><span class="style1">180</span></div></td>
-    <td><div align="center"><span class="style1">-180</span></div></td>
-    <td><div align="center"><span class="style1">180</span></div></td>
-  </tr>
-</table>
-
-#### Translate
-
-Position is based on translation, rotation and scale (of the parent.) Root nodes are relative to the global origin. Child node coordinates are relative to (or inherent) there parents position and topo type.
-
-'topo' types include default, cube, sphere, torus, surface, pin and grid. Each defines a coordinate system with a unique set of operations that transform the position, orientation and scale of any attached child nodes.
-
-Some topo types, (such as a 'cube') have multiple local coordinate systems. The child node 'facet' value tracks which system, (or cube side to use.)
-See 'Cube - Key Table' appendix and 'Coordinates & Topologies' section.
-
-Radial offset is 'translate_z' for a torus.
-
-Translational velocity is set by 'translate_rate_x/y/z' and is the delta distance applied per cycle, (typically 60 cycles per second.) Nodes may be restricted (or wrapped) by both local node limits imposed and/or the parent topo type limits.
-
-Typically you do not assign a 'translate_rate' to a root-node as it will continue to move until it disappears by leaving the scene boundaries, (at the clipping planes.) However, child nodes will typically limit or wrap there coordinates when boundaries are hit, (depends on parent topo type.)
-
-----
-#### Rotate
-
-The **rotate_x/y/z** sets the node orientation with units in degrees. Order of operation is:
-
-1st rotate about z-axis by the Heading, rotate_y
-2nd rotate about x-axis by the Tilt, rotate_x
-3rd rotate about z-axis(again) Roll, rotate_z
-
-Camera 'Tilt' differs from all other objects in that the 'rotate_x' axis is inverted. A value of 0 results in a view looking straight down the -z axis, basically looking straight down on a map.  At x = 90 deg the cam will rotate CCW about the x-axis and look at the horizon towards North (with Heading rotate_y = 0.) Effectively this is a 'Right-Handed' coordinate system for rotation, (with an inverted up vector.) Translation is still a 'Left-Handed' coordinate system. Compatible with the google KML '<Camera>' standard.
-
-Objects (other then the camera) use a 'Left-Handed' coordinate system for rotation (and translation.) An object with zero Tilt will be upright. At rotate_x = 45 deg the object will lean towards North, (with Heading = 0).
-
-rotate_y Heading range is 0 to 360 deg, North = 0, E=90, S=180, W=270.
-rotate_z Roll range is -180 to +180 deg.
-
-'x' axis of a child node can be used to set the spacing of toroids around there parent. 'y' axis will spin the torus, not very noticeable unless it has a texture map or is assigned a different primitive.
-
-Rotational velocity is set by 'rotate_rate_x/y/z' and is applied (added) to the 'rotate' orientation every cycle.
-
-Orientation and position of nodes, (other then the camera,) are compatible with the google KML '<Model>' specification. The altitude units are not the same. Instead of feet (or meters) altitude is specified relative to the circumference, altitude units are 1 to 1 with translate_x at the equator.
-
-Cameras use the '<Camera>' KML coordinate system which differs in that the 'Tilt' x-axis is inverted, (and camera up vector.) See 'Camera Position” in this appendix for further detail.
-
-----
-### Camera Position
-
-Position is set using 'translate_x/y/z' and 'rotate_x/y/z' for orientation.
-
-Tilt is 'rotate_x', straight down is 0.0 deg, horizon is 90 deg, up is 180.
-Heading is 'rotate_y', North is 0.0 deg, E 90, S 180, W 270.
-Roll is 'rotate_z', CW is 0 to 180 deg and CCW is 0 to -180.0 deg.  
-
-Note that the x-axis 'tilt' is essentially a flipped axis, and is therefore a right-handed coordinate system. This is an exception, the rest of the coordinates are all left-handed systems.
-
-Note that the 'rotateVec_x/y/z/s' parameter should be ignored, it is a unit vector calculated from 'rotate' and is automatically updated.
-
-There are multiple cameras available to the user. There is a single root camera that all other cameras are attached to as child nodes. New child camera's may be created or existing child cams may be deleted. The Root-Camera is locked and cannot be deleted. By default there are four child cams attached to the Root-Camera.
-
-The coordinate system is designed to be compatible with the Google KML standard for a '<Camera>', not to be confused with '<LookAt>'. For detail see 'Topology & Coordinates' section in this document.
-
-Also see the '<Camera>' specification in the Google KML docs:
-
-http://code.google.com/apis/kml/documentation/kmlreference.html
-
-*At this time, all cameras coordinates are relative to the World Origin, which is flat cartesian space, (non-spherical coordinates.) Future updates will allow for attaching a camera to any node. Attaching a camera to a parent with a Sphere topo type would result in polar coordinates.
-
----
-### Scale
-
-Object size is set by 'scale_x/y/z'. A scale value of 0.5 is equivalent to a 50% reduction, default is 1.0 which results in no change in size. Valid scale values can be very small or large. A negative value results in an inversion of the geometry, including all child nodes of the current node. For uniform scaling the x, y and z values must be identical. Individual axes may have different scale values. This results in non-uniform scaling which causes an object to appear stretched or squished.
-
-In general 'scale_rate_x/y/z' is used internally by the application but is not practical if set to a value other then zero.  Otherwise continuos scaling will occur and an object will typically become far too large.
-
----
-### Ratio
-
-The 'ratio' sets the inner and outer radius of a torus. Range is between 0.01 and 1.0, where 1.0 is a donut with no hole and 0.01 is a very thin donut. The default ratio is 0.1 which is equivalent to 10% of the outer radius. Nodes attached to a parent of Torus topo type are positioned relative to the surface, so scale and ratio (inner radius) effect the position.
-
-*Ratio may effect other characteristics depending on geometry and topo type.
-
----
-### Color
-
-`color_r/g/b/a`
-Sets the RGBA of a node and is usually based on the 'color_index' that maps to a palette of colors, default palette has 20 colors, larger index numbers are mapped into the palette range. T
-
-`color_a`
-Sets the alpha transparency and is not set by the '**color_index**'. Texture maps can be RGBA with per pixel alpha values.
-
-Note that you may set the color to any custom RGBA you choose, but if the user changes the color, the custom color will be lost.
-
-`color_id`
-
-`np_palette_id`
-
 ----
 ### Text Tags
 
@@ -423,27 +204,45 @@ Both the **np_table_id** and **np_record_id** are used to attach tags to nodes. 
 The tag title can be plain (ASCII) text or formatted as a URL path.  For details see: [Text Tags](Text-Tags) usage.
 
 ----
-### Channels & Tracks
+### **`np_ch-map`** & **`np_ch-track`**
 
-Channels map track data to node attributes to modulate (animate) objects position, scale, color, etc.  Each node has an input channel (**np_ch_input_id**) that corresponds to the **np_chmap** table (**channel_id**).  Multiple nodes can share the same channel input, but only one node can use a (**np_ch_output_id**).
+Channels map data to node attributes to modulate (animate) objects position, scale, color, etc.  Each node has an input channel (**np_ch_input_id**) that corresponds to the **np_chmap** table (**channel_id**).  Multiple nodes can share the same channel input, but only one node can use a (**np_ch_output_id**).
 
 A single channel can map multiple tracks to a single node. In example, move a node using GPS data by mapping 3 tracks to: translate_x, translate_y & translate_z.
 
 *Tip: You can load an image sequence and play it back by creating an **np_track** table with the **texture_id** sequence and assign it to a node with **np_ch_input** defined in the **np_ch** table.
 
 ----
-### Texture Maps
+### **`np_asset`**
 
 `np_texture_id`
 
-Specifies which texture map to apply. When texture_id = 0 the texture map is disabled, zero is the default for most objects. The root-grid has a default texture_id = 1 that is loaded from 'map00001.jpg'. For detail see 'File - Texture Maps' section.
 
-We use the [FreeImage](http://freeimage.sourceforge.net) library to load textures, which [supports a large variety of image formats](http://freeimage.sourceforge.net/features.html). The file loading routine first scans the folder 'usr/images' for files named mapXXXX.jpg and then loads files (in the same folder) with any other name. It will also load textures when loading a 3D model (as specified in the model file) and any files specified in a '**np_texture**' table.
+----
+### np_globals
 
-Textures are automatically loaded from the '../usr/image' folder at launch and may cause a significant delay if they are numerous and/or large.
+_Good luck understanding it, just know the last parameter sets the value!_
 
-By default the main grid has a default np_texture_id = 1, which corresponds to 'map00001.jpg'.
+The **np_globals** table stores the user environment, such as the GUI layout and network connections (OSC port/IP).  
 
-The GPU memory determines the total size of the textures loaded.  Maximum texture size depends on GPU hardware, however the user does not need to be concerned as the loading routine will down-convert large textures (if required by the hardware.)  A typical GPU today will support a maximum size between 4096x4096 to 16384x16384.  Power of 2 sizes are also no longer required in most hardware, the texture loader will handle any necessary scaling.  
+| Field | Type | Description |
+| ----- | ---- | :---------- |
+| **np_globals_id** | int | The **primary key** (row id) for this table. |
+| **map_path** | char | Root data type (ie: np_gl, np_mouse, np_mouse). |
+| **item_id** | int | Data instance (which window, mouse, DB, etc.) |
+| **element** | char | The data item's (sub-member) element. |
+| **type** | char | The **value** data type (using OSC syntax). |
+| **permisions** | int | Reserved. |
+| **name** | char | UI name. |
+| **desc** | char | UI description. |
+| **value** | char | The elements value formatted as a CSV string (set). |
 
-All textures are converted to 8-bits per channel.  Both RGB and RGBA with alpha channel is supported.
+Example rows for globals table:
+
+```
+1,"np_gl",1,"alpha_mode","i",0,"","","1"
+...
+4,"np_gl",1,"window_size_xy","ii",0,"","","964,565"
+...
+19,"np_browser",1,"url","s",0,"","","https://gaiaviz.com/docs/id.html?id="
+```
