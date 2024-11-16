@@ -159,18 +159,26 @@ Also see:
 
 ### `tag_mode`
 
-The `tag_mode` sets the active display mode of a node's text tag (size, font, box style and hide/show). It is a hex encoded value stored as int32. The upper 2 byte word is size, 3rd byte is font, 4th byte (least significant) is box style and hide/show.
+Simplest way is to save a scene with the desired `tag_mode` and cut-n-paste the value into your table (or code), see:
 
-Easiest way is to save a scene with the desired `tag_mode` and cut-n-paste the value into your code, here are a couple examples:
+- [**Text Tags**](Text-Tags) - Label usage (within the GUI) and tag `title` format options.
 
-#### Tag for Glyph, Link and Grid
+#### `tag_mode` for Glyph, Link and Grid
 
+The `tag_mode` sets the active display mode of a node's text tag (size, font, box style and hide/show). It is a hex encoded value stored as int32, (hint: convert the `int` to `hex` and vice versa in order to programmatically process it). In hex, the upper 2 byte word is tag size, 3rd byte is font type, 4th byte (least significant) is box style (upper nibble) and hide/show (lower nibble).
+
+| Tag Size | Font Type | Box Style | Show/Hide |
+| --- | --- | --- | --- |
+| 1st 2 bytes (upper word) | 3rd byte | 4th byte upper nibble | 4th byte lower nibble |
+| 16-bit | 8-bit | 4-bit | 4-bit |
+
+Examples:
 | Node `tag_mode` (int32) | Hex (equivalent) | Description |
 | --- | --- | --- |
 | 65536016 | `0x03E80010` | white text & colored outline, hidden |
 | 65536017 | `0x03E80011` | white text & colored outline, shown |
 | 65536032 | `0x03E80020` | node colored text (no outline), hidden (default) |
-| 65536033 | `0x03E80020` | node colored text (no outline), shown |
+| 65536033 | `0x03E80021` | node colored text (no outline), shown |
 | 129695776 | `0x07BB0020` | 2X size, node colored text (no outline), shown |
 | 129696017 | `0x07BB0111` | 2X size, white text & colored outline, bold font, shown |
 
