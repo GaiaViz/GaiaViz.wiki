@@ -411,12 +411,9 @@ The app excepts command line arguments:
   - `-f` to load specific file(s):
     - `C:\>data\GaiaViz -f User\[dataset]\csv\[dataset]_np_node.csv -f "usr\other image.jpg"`
       - Note that double quotes are needed (only) for file paths that have spaces.
-- Launch GaiaViz dataset using the auto-generated .BAT file:
+- Launch GaiaViz dataset using the .BAT file, example:
   - `C:\>data\GaiaViz\User\Edge-AI\2023-08-31\Edge-AI_v3_npe.bat`
-  - You can of course create your own .BAT files:
-    - The specificed data path is relative to the location of the batch file.
-    - MSW batch files require the path only use the backslash (vs POSIX forward slash).
-      - Note that as of W7, a forward or backslash works for almost everything (else).
+    - Note that the .bat file location is relative to the GaiaViz.exe (eg. 4 levels deep).
 
 ----
 ## [OSC (Open Sound Control)](OSC)
