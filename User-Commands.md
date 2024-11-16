@@ -418,8 +418,6 @@ The app excepts command line arguments:
     - MSW batch files require the path only use the backslash (vs POSIX forward slash).
       - Note that as of W7, a forward or backslash works for almost everything (else).
 
-*KNOWN BUG (issue #298) prevents loading node CSV tables.
-
 ----
 ## [OSC (Open Sound Control)](OSC)
 - OSC port and IP config is stored in the globals table ('User/_Global_/csv/np_globals.csv')
