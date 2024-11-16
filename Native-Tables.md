@@ -17,7 +17,8 @@ Global attributes:
 - [**np_preset**](Native-Tables#np_preset) - Quick access datasets name and path (1, 2 & 3 key).
 
 Also see:
-- [**CSV Conventions**](CSV-Conventions)
+- [**CSV Format**](CSV-Conventions) - How to format our native CSV files (syntax).
+- [**Datascape Folders**](Datascape-Folders) - Organization of CSV tables, images, 3D models, etc.
 
 ----
 ## Overview
@@ -46,7 +47,7 @@ Also see:
 | **type** | int | Node type - camera, grid, glyph, link, etc. |
 | **np_data_id** | int | Reserved (auxillary table id for node specific data). |
 | **selected** | int | Selection set status, 1 if part of active set, 0 if not. |
-| **parent_id** | int | Node's parent `np_node_id` (tree hierarchy, link A-End, root grid = 0). |
+| **parent_id** | int | Node's parent `np_node_id` (tree hierarchy, link A-end, root grid = 0). |
 | **branch_level** | int | All grids are level = 0 with attached root nodes starting at level = 1. |
 | **child_id** | int | Link's B-end `np_node_id`. |
 | **np_tag_id** | int | Not yet implemented (intended to replace record_id for matching tags). |
@@ -137,6 +138,8 @@ Also see:
 | **record_id** | int64 | External table record (row) identifier (used to match tags). |
 | **size** | int | Node size in memory (currently 420 bytes). |
 
+*All `int` and `float` types are 32bit, except for `record_id` which is 64bit.
+
 ----
 ### np_tag
 
@@ -145,10 +148,21 @@ Also see:
 | **np_tag_id** | int | The **primary key** (row id) for this table. |
 | **record_id** | int | An **alternate key** refering to the external record. |
 | **table_id** | int | An **alternate key** refering to the external records table (set). |
-| **title** | char | Tag title, can be [plain text or an HTML hyperlink](Text-Tags). |
-| **description** | char | *Reserved for future use (record abstract). |
+| **title** | string (UTF-8) | Node text tag label (can also encode a URL path). |
+| **description** | string | *Reserved for future use (record abstract). |
 
-For usage and (title) formatting see [Text Tags](Text-Tags).
+For `title` format options and usage see [Text Tags](Text-Tags).
+
+`np_table_id`
+
+Both the **np_table_id** and **np_record_id** are used to attach tags to nodes. So they need to match across tables (**np_tag** & **np_node**).
+
+*In the future we plan to switch to using the *np_tag_id** (adding it to the **np_node** table) to attach tags to nodes, as this will allow for multiple tags to belong to a single external record.
+
+`title`
+
+The tag title can be plain (ASCII) text or formatted as a URL path.  For details see: [Text Tags](Text-Tags) usage.
+
 
 ----
 ### np_ch-map
@@ -157,9 +171,9 @@ For usage and (title) formatting see [Text Tags](Text-Tags).
 | ----- | ---- | :---------- |
 | **channel_id** | int | Channel ID used by **np_ch_input**, there are typically multiple rows with same ID to form a channel set of tracks. |
 | **track_id** | int |  column |
-| **attribute** | char string | node field 'name' attribute  |
+| **attribute** | string | node field 'name' attribute  |
 | **track_table_id** | int | specifies which track table |
-| **chmap_table_id** | int | ? |
+| **chmap_table_id** | int | Reserved. |
 | **record_id** | int | same as in node table |
 
 ----
@@ -183,23 +197,6 @@ Tree hierarchy is defined in the [**np_node**](Native-Tables#np_node) table usin
 Links have two ends, the A-end is defined by **parent_id** and the B-end is defined by **child_id**.
 
 The table read process is agnostic to record order. Orphan nodes (child nodes that precede their parent) are sorted and attached after reading the entire file (or discarded if no parent exists).
-
-----
-### Text Tags
-
-`record_id`
-
-Because the node 'id' is subject to automatic re-assignment by the app, the 'record_id' is provided for the user to keep track of the orginal (internal or external) record that the node represents. It is retained by the node and is not modified by the application. This may be used in conjuction with **np_table_id** to reference which external DB table the record originates.
-
-`np_table_id`
-
-Both the **np_table_id** and **np_record_id** are used to attach tags to nodes. So they need to match across tables (**np_tag** & **np_node**).
-
-*In the future we plan to switch to using the *np_tag_id** (adding it to the **np_node** table) to attach tags to nodes, as this will allow for multiple tags to belong to a single external record.
-
-`title`
-
-The tag title can be plain (ASCII) text or formatted as a URL path.  For details see: [Text Tags](Text-Tags) usage.
 
 ----
 ### **`np_ch-map`** & **`np_ch-track`**
@@ -230,14 +227,14 @@ The **np_globals** table stores the user environment, such as the GUI layout and
 | Field | Type | Description |
 | ----- | ---- | :---------- |
 | **np_globals_id** | int | The **primary key** (row id) for this table. |
-| **map_path** | char | Root data type (ie: np_gl, np_mouse, np_mouse). |
+| **map_path** | string | Root data type (ie: np_gl, np_mouse, np_mouse). |
 | **item_id** | int | Data instance (which window, mouse, DB, etc.) |
-| **element** | char | The data item's (sub-member) element. |
-| **type** | char | The **value** data type (using OSC syntax). |
+| **element** | string | The data item's (sub-member) element. |
+| **type** | string | The **value** data type (using OSC syntax). |
 | **permisions** | int | Reserved. |
-| **name** | char | UI name. |
-| **desc** | char | UI description. |
-| **value** | char | The elements value formatted as a CSV string (set). |
+| **name** | string | UI name. |
+| **desc** | string | UI description. |
+| **value** | string | The elements value formatted as a CSV string (set). |
 
 Example rows for globals table:
 
@@ -248,3 +245,9 @@ Example rows for globals table:
 ...
 19,"np_browser",1,"url","s",0,"","","https://gaiaviz.com/docs/id.html?id="
 ```
+
+----
+----
+`record_id`
+
+Because the node 'id' is subject to automatic re-assignment by the app, the 'record_id' is provided for the user to keep track of the orginal (internal or external) record that the node represents. It is retained by the node and is not modified by the application. This may be used in conjuction with **np_table_id** to reference which external DB table the record originates.
