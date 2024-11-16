@@ -14,7 +14,7 @@
   - [Topology & Geometry](User-Commands#topology--geometry)
   - [Texture, Color & Transparency](User-Commands#texture-color--transparency)
   - [Load & Save Files](User-Commands#load--save-files)
-  - [EZ Viz - FileViz, WebViz, and more...](User-Commands#built-in-visualizations)
+  - [EZ Viz - FileViz, ImageViz...](User-Commands#built-in-visualizations)
   - [Animation](User-Commands#animation---channels--tracks)
 - [**GUI Consoles**](User-Commands#gui-consoles)
   - [**Command Console**](User-Commands#gui-command-console) **- Select glyphs by branch, color, topo...**
@@ -80,8 +80,9 @@ Important: At startup the keyboard is set to '**Game Mode**', where the '**Esc**
 
 ### Built-In Visualizations
 - **4** - Reserved for custom viz (eg. Edge-AI demo).
-- **5** - FileViz directory tree, choose root folder (**Alt+5** uses 'usr/fileviz').
-- **6** - GitViz issues from a github repo (specified in npglobals.csv).
+- **5** - FileViz directory tree, choose base folder
+  - **Alt+5** for ImageViz (spirals).
+- **6** - GitViz issues from a github (repo specified in npglobals.csv).
 - **7** -  Color palettes with a node for each index color.
 - **Alt+7** - Test Scene (generates 250K+ varied nodes).
 
