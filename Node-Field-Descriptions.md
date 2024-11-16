@@ -7,7 +7,7 @@
 - [`geometry_id`](#np_geometry_id) - shape drawn (hard-coded primitive or 3D model).
 - [`np_palette_id`](#np_palette_id) - color palette used by the node.
   - [`np_color_id`](#np_color_id) - color index within the palette.
-- [`tag_mode`](#tag_mode) - (encoded) text tag display attributes: hide/show, font, size, box style.
+- [`tag_mode`](#tag_mode) - (encoded) text tag display attributes: size, font, box style, hide/show.
 
 Also see:
 - [Native Tables - np_node](Native-Tables#np_node) for complete list of all fields (and overview of table relationships).
@@ -159,13 +159,15 @@ Also see:
 
 ### `tag_mode`
 
-Simplest way is to save a scene with the desired `tag_mode` and cut-n-paste the value into your table (or code), see:
+Simplest method is to save a scene with the desired `tag_mode` and cut-n-paste the value into your table (or code), details here:
 
 - [**Text Tags**](Text-Tags) - Label usage (within the GUI) and tag `title` format options.
 
 #### `tag_mode` for Glyph, Link and Grid
 
-The `tag_mode` sets the active display mode of a node's text tag (size, font, box style and hide/show). It is a hex encoded value stored as int32, (hint: convert the `int` to `hex` and vice versa in order to programmatically process it). In hex, the upper 2 byte word is tag size, 3rd byte is font type, 4th byte (least significant) is box style (upper nibble) and hide/show (lower nibble).
+The `tag_mode` sets the active display mode of a node's text tag (size, font, box style and hide/show). It is a hex encoded value stored as int32. In hex, the upper 2 byte word is tag size, 3rd byte is font type, 4th byte (least significant) is box style (upper nibble) and hide/show (lower nibble).
+
+Hint: Convert the `int` to `hex` and vice versa in order to programmatically process it.
 
 | Tag Size | Font Type | Box Style | Show/Hide |
 | --- | --- | --- | --- |
@@ -192,16 +194,16 @@ The settings can be modified with the 'Z' key when in `mode: Cam`
 - 'Z' key increases the size factor (Shift+Z to decrease).
 - 'Alt+Z' key sets the scale mode (see below).
 
+The upper 2 bytes (1st word) is the global scale factor (proportional size) of all tags.  The 4th byte is global scale mode.
+
 | Camera `tag_mode` (int32) |  Hex (equivelant) | Description  |
 | --- | --- | --- |
 | 65536032 | `0x03E80020` | Hide All |
 | 65536033 | `0x03E80021` | Fixed size (relative to the screen) |
 | 65536034 | `0x03E80022` | Glyph scale (billboard style) |
 | 65536035 | `0x03E80023` | Distance scale (logarithmic based on cam distance) |
- the cheatsheet (press '?' key) manually modify text tags.
 
-*The upper 2 bytes are a global scale factor (proportional size), across all modes.
-
+Hint: See the cheatsheet (press '?' key) to manually modify tags.
 
 ----
 ### Tree Hierarchy & Links
