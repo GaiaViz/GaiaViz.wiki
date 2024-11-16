@@ -172,6 +172,7 @@ Hint: Convert the `int` to `hex` and vice versa in order to programmatically pro
 | Tag Size | Font Type | Box Style | Show/Hide |
 | --- | --- | --- | --- |
 | 1st 2 bytes (upper word) | 3rd byte | 4th byte upper nibble | 4th byte lower nibble |
+| `0xFFFF0000` | `0x0000FF00` | `0x000000F0` | `0x0000000F` |
 | 16-bit | 8-bit | 4-bit | 4-bit |
 
 Examples:
