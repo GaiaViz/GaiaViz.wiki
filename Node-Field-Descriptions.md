@@ -159,6 +159,10 @@ Also see:
 
 ### `tag_mode`
 
+Tag style and size are determined by two factors:
+- Each glyph node's 'tag_mode' encodes its individual style (font, box style, hide/show and size).
+- Each camera has settings for a scene-wide size multiplier (applied to all tags).
+
 Simplest method is to save a scene with the desired `tag_mode` and cut-n-paste the value into your table (or code), details here:
 
 - [**Text Tags**](Text-Tags) - Label usage (within the GUI) and tag `title` format options.
@@ -187,15 +191,14 @@ Examples:
 
 ***
 
-#### Global Tag Scale Factor
+#### Global Tag Scale per Camera
 
-Each camera has a global tag scale factor and scale mode stored in the cam's `tag_mode`.
+Each camera has a global tag scale factor and scale mode stored in the cam's `tag_mode`:
 
-The settings can be modified with the 'Z' key when in `mode: Cam` 
-- 'Z' key increases the size factor (Shift+Z to decrease).
-- 'Alt+Z' key sets the scale mode (see below).
-
-The upper 2 bytes (1st word) is the global scale factor (proportional size) of all tags.  The 4th byte is global scale mode.
+  - Camera's 'scale_z' is the scene wide size multiplier.
+    - 'Z' key increases the size factor (Shift+Z to decrease).
+  - Camera's 'tag_mode' controls the multiplier mode.
+    - 'Alt+Z' changes mode (see below).
 
 | Camera `tag_mode` (int32) |  Hex (equivelant) | Description  |
 | --- | --- | --- |
@@ -203,6 +206,8 @@ The upper 2 bytes (1st word) is the global scale factor (proportional size) of a
 | 65536033 | `0x03E80021` | Fixed size (relative to the screen) |
 | 65536034 | `0x03E80022` | Glyph scale (billboard style) |
 | 65536035 | `0x03E80023` | Distance scale (logarithmic based on cam distance) |
+
+The upper 2 bytes (1st word) is the global scale factor (proportional size) of all tags.  The 4th byte is global scale mode.
 
 Hint: See the cheatsheet (press '?' key) to manually modify tags.
 
