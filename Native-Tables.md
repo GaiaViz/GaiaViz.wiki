@@ -3,40 +3,52 @@ The datascape is stored as a set of 'Native Tables' in CSV format.  You can manu
 _**A node table is the only table required to create a scene!**_
 
 ----
-Scene Graph
-- [**np_node**](Native-Tables#np_node) - Cameras, grids, and hyperglyph trees with links.
-- [**np_tag**](Native-Tables#np_tag) - Text Tag (node labels) can open a URL, File or App.
-- [**np_asset**](Native-Tables#np_asset) - Name and paths for texture maps and 3D models.
+
+Scene Graph:
+- [**np_node**](#np_node) - Cameras, grids, and hyperglyph trees with links.
+- [**np_tag**](#np_tag) - Text Tag (node labels) can open a URL, File or App.
+- [**np_asset**](#np_asset) - Name and paths for texture maps and 3D models.
 
 Animation:
-- [**np_ch-map**](Native-Tables#np_ch-map--np_ch-track) - Channel Map wires track data to node attributes.
-- [**np_ch-tracks**](Native-Tables#np_ch-map--np_ch-track) - Track data (animation).
+- [**np_ch-map**](#np_ch-map) - Channel Map wires track data to node attributes.
+- [**np_ch-tracks**](#np_ch-tracks) - Track data (animation).
 
 Global attributes:
-- [**np_globals**](Native-Tables#np_globals) - User settings (GUI layout, OSC ports...)
-- [**np_preset**](Native-Tables#np_preset) - Quick access datasets name and path (1, 2 & 3 key).
+- [**np_globals**](#np_globals) - User settings (GUI layout, OSC ports...)
+- [**np_preset**](#np_preset) - Quick access datasets name and path (1, 2 & 3 key).
 
 Also see:
-- [**CSV Format**](CSV-Conventions) - How to format our native CSV files (syntax).
-- [**Datascape Folders**](Datascape-Folders) - Organization of CSV tables, images, 3D models, etc.
+- [**CSV Format**](CSV-Conventions) - native CSV file syntax!!!!
+- [**Datascape Folders**](Datascape-Folders) - file organization of CSV tables, images, 3D models, etc.
+- [Node Field Descriptions](Node-Field-Constants) -  descriptive detail on `np_node` field attributes.
 
 ----
 ## Overview
 
-The datascape is a custom type of **[Scene Graph](https://en.wikipedia.org/wiki/Scene_graph)**, a forest of trees, but with the exception that **link** nodes can span any two nodes in the scene (unrestricted). The primary table is the '**np_node**' table, which defines visual attributes and tree hierarchy. Auxiliary assets such as **texture maps** and **3D models** are referenced by the nodes **np_texture_id** and **np_geometry_id**. Animation channel (**np_ch_in_id**) is set per node and can be a combo of tracks (**np_track**) specified by the channel map table (**np_ch**).
+The datascape is a custom type of **[Scene Graph](https://en.wikipedia.org/wiki/Scene_graph)**, a forest of trees, but with the exception that **link** nodes can span any two nodes in the scene (unrestricted graph). The primary table is the [np_node](#np_node) table, which defines visual attributes and tree hierarchy. Auxiliary assets such as **texture maps** and **3D models** are referenced by the nodes **np_texture_id** and **np_geometry_id**. Animation channel (**np_ch_in_id**) is set per node and can be a combo of tracks [np_ch-tracks](#np_ch-tracks) specified by the channel map table [np_ch-map](#np_ch-map).
 
-Each dataset has it's own (unique) folder named for the dataset, typically located in the apps `'User/...'` subfolder tree, eg:
+Each dataset has it's own (unique) folder named for the dataset.  The default location is with the app in the `./User/` subfolder and organized by date and timestamp, eg:
 
-- `User/Prototypes/2024-02-16/proto-20240216T080607/csv/proto
+- `./User/Prototypes/2024-02-16/proto-20240216T080607/`
 
-There is also a `'User/_Global_/'` folder that contains (shared) assets loaded at app launch (images, 3D models, and initial user environment). Note that it is possible to merge scenes from multiple datasets.
+Of course you are encouraged to name your datasets as you wish.
 
-A good way to get familiar with the table structure is to create a simple scene with a couple of nodes, save it (press 'K' key) and then try changing a few attributes by editing the file '**[dataset]_np_node.csv**' using a spreadsheet program.  Then load your modified node table ('L' key) to see your changes.
+There is also a `./User/_Global_/...` folder that contains (shared) assets loaded at app launch (images, 3D models, and initial user environment).
+
+A good way to get familiar with the table structure is to create a simple scene with a couple of nodes, save it (press 'K' key) and then try changing a few attributes by editing the file '**[dataset]_np_node.csv**' using a spreadsheet program.  Then load your modified node table ('L' key) to see your changes.  Note that it is possible to merge multiple datasets by loading them into the same session.
 
 ----
 ### np_node
 
-The **np_node** table ([dataset]_np_node.csv) is a snapshot of the entire scene graph.  It contains all information needed to represent the spatial characteristics of the 3D scene at the specific moment the file is generated. This includes velocity trajectories (eg. `rotate_rate_z`), but NOT track animation (stored in [`np_ch-map` & `np_ch-track`](Native-Tables#np_ch-map--np_ch-track) tables).
+_A forest of trees with links!_
+
+The **np_node** table ([dataset]_np_node.csv) is a snapshot of the entire scene graph.  It contains all information needed to represent the spatial characteristics of the 3D scene at the specific moment the file is generated. This includes velocity trajectories (eg. `rotate_rate_z`), but NOT track animation (stored in [`np_ch-map`](#np_ch-map) & [`np_ch-tracks`](#np_ch-tracks) tables).
+
+Tree hierarchy is defined using the `parent_id` field which corresponts to the parents `np_node_id` in the first column. 
+
+Links have two ends, the A-end is defined by `parent_id` and the B-end is defined by `child_id`.
+
+The table read process is agnostic to record order. Orphan nodes (child nodes that precede their parent) are sorted and attached after reading the entire file (or discarded if no parent exists).
 
 Also see:
 - [Node Field Descriptions](Node-Field-Constants) ellaborates on specific field values: `type`, `np_topo_id`, `np_color_id`, etc.
@@ -52,7 +64,7 @@ Also see:
 | **child_id** | int | Link's B-end `np_node_id`. |
 | **np_tag_id** | int | Not yet implemented (intended to replace record_id for matching tags). |
 | **np_palette_id** | int | Color palette, which is indexed by np_color_id. |
-| **np_ch_in_id** | int | Channel input (maps tracks) defined by [**`np_ch-map`**](Native-Tables#np_ch-map--np_ch-track) table. |
+| **np_ch_in_id** | int | Channel input (maps tracks) defined by [**`np_ch-map`**](np_ch-map) table. |
 | **np_ch_out_id** | int | Reserved (channel output to tracks). |
 | **ch_sync_time** | int | Reserved (time offset to synchronize channel tracks). |
 | **np_palette_id_alt** | int | Alternate `np_palette_id`, (eg. grid lines color). |
@@ -103,7 +115,7 @@ Also see:
 | **color_b** | ubyte | Blue (RGBA) color componet. |
 | **color_a** | ubyte | Alpha transparency (RGBA) component. |
 | **color_fade** | int | Reserved. |
-| **np_texture_id** | int | Texture map index, see [**np_asset** table](Native-Tables#np_asset). |
+| **np_texture_id** | int | Texture map index, see [**np_asset** table](#np_asset). |
 | **hide** | int | Hides the node. |
 | **freeze** | int | Freezes node animation and locks editing. |
 | **np_topo_id** | int | Topology applied to nodes children. |
@@ -148,24 +160,23 @@ Also see:
 | **np_tag_id** | int | The **primary key** (row id) for this table. |
 | **record_id** | int | An **alternate key** refering to the external record. |
 | **table_id** | int | An **alternate key** refering to the external records table (set). |
-| **title** | string (UTF-8) | Node text tag label (can also encode a URL path). |
+| **title** | string (UTF-8) | Node text tag label (can encode a URL or file path). |
 | **description** | string | *Reserved for future use (record abstract). |
 
-For `title` format options and usage see [Text Tags](Text-Tags).
+The tag `title` can be plain (ASCII) text or formatted as HTML to encode a URL or file path.  The tag display style (size, font, box outline and hide/show) is controlled by the `np_node` table's `tag_mode` per object, for details see:
+- [Text Tags](Text-Tags) - `title` format examples.
+- [`tag_mode`](Node-Field-Descriptions#tag_mode) - tag display style attributes.
 
-`np_table_id`
+Both the `np_table_id` and `np_record_id` are used to attach tags to nodes. So they must match across tables (**`np_tag`** & **`np_node`**).
 
-Both the **np_table_id** and **np_record_id** are used to attach tags to nodes. So they need to match across tables (**np_tag** & **np_node**).
-
-*In the future we plan to switch to using the *np_tag_id** (adding it to the **np_node** table) to attach tags to nodes, as this will allow for multiple tags to belong to a single external record.
-
-`title`
-
-The tag title can be plain (ASCII) text or formatted as a URL path.  For details see: [Text Tags](Text-Tags) usage.
-
+*In the future we plan to switch to using the `np_tag_id` (in the **`np_node`** table) to attach tags to nodes, as this will allow for multiple (differing) tags that are all related to a single external record.
 
 ----
 ### np_ch-map
+
+Channels map track data to node attributes to modulate (animate) objects position, scale, color, etc....  Each node has an input channel (`np_ch_input_id`) that corresponds to the **np_ch-map** table's `channel_id`.  Multiple nodes can share the same channel input.
+
+A channel can map multiple tracks to a node. Such as GPS coordinates mapping 3 tracks to node position: `translate_x`, `translate_y` & `translate_z`.
 
 | Field | Type | Description |
 | ----- | ---- | :---------- |
@@ -188,26 +199,6 @@ The tag title can be plain (ASCII) text or formatted as a URL path.  For details
 | ... | int/float | ... |
 
 ----
-### Tree Hierarchy & Links
-
-_A forest of trees with links!_
-
-Tree hierarchy is defined in the [**np_node**](Native-Tables#np_node) table using the '**parent_id**' field which corresponts to the parents **np_node_id** (**primary key**) in the first column. 
-
-Links have two ends, the A-end is defined by **parent_id** and the B-end is defined by **child_id**.
-
-The table read process is agnostic to record order. Orphan nodes (child nodes that precede their parent) are sorted and attached after reading the entire file (or discarded if no parent exists).
-
-----
-### **`np_ch-map`** & **`np_ch-track`**
-
-Channels map data to node attributes to modulate (animate) objects position, scale, color, etc.  Each node has an input channel (**np_ch_input_id**) that corresponds to the **np_chmap** table (**channel_id**).  Multiple nodes can share the same channel input, but only one node can use a (**np_ch_output_id**).
-
-A single channel can map multiple tracks to a single node. In example, move a node using GPS data by mapping 3 tracks to: translate_x, translate_y & translate_z.
-
-*Tip: You can load an image sequence and play it back by creating an **np_track** table with the **texture_id** sequence and assign it to a node with **np_ch_input** defined in the **np_ch** table.
-
-----
 ### **`np_asset`**
 
 Tracks location of assets (file name and path) and maps them to node table identifiers (`np_geometry_id` and `np_texture_id`).
@@ -220,7 +211,7 @@ Stores the path to quickload preset datasets (1, 2 and 3 key).
 ----
 ### np_globals
 
-_Good luck understanding it, just know the last parameter sets the value!_
+_ The only thing you need to modify is the last parameter which sets the value!_
 
 The **np_globals** table stores the user environment, such as the GUI layout and network connections (OSC port/IP).  
 
@@ -245,9 +236,3 @@ Example rows for globals table:
 ...
 19,"np_browser",1,"url","s",0,"","","https://gaiaviz.com/docs/id.html?id="
 ```
-
-----
-----
-`record_id`
-
-Because the node 'id' is subject to automatic re-assignment by the app, the 'record_id' is provided for the user to keep track of the orginal (internal or external) record that the node represents. It is retained by the node and is not modified by the application. This may be used in conjuction with **np_table_id** to reference which external DB table the record originates.
