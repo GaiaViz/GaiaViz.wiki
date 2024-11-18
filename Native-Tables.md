@@ -11,16 +11,16 @@ Scene Graph:
 
 Animation:
 - [**np_ch-map**](#np_ch-map) - Channel Map wires track data to node attributes.
-- [**np_ch-tracks**](#np_ch-tracks) - Track data (animation).
+- [**np_ch-tracks**](#np_ch-tracks) - Track data (eg. EEG/EKG, GPS, IoT...).
 
 Global attributes:
 - [**np_globals**](#np_globals) - User settings (GUI layout, OSC ports...)
 - [**np_preset**](#np_preset) - Quick access datasets name and path (1, 2 & 3 key).
 
-Also see:
+Related docs:
 - [**CSV Format**](CSV-Conventions) - native CSV file syntax!!!!
 - [**Datascape Folders**](Datascape-Folders) - file organization of CSV tables, images, 3D models, etc.
-- [Node Field Descriptions](Node-Field-Constants) -  descriptive detail on `np_node` field attributes.
+- [**Node Field Descriptions**](Node-Field-Constants) -  descriptive detail on `np_node` field attributes.
 
 ----
 ## Overview
