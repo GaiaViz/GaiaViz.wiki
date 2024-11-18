@@ -132,7 +132,8 @@ Below is descriptive details on (a subset of) node fields.
 
 - Most palettes are smooth gradients with `np_color_id ` range of 0-127.
 - However, the default `np_palette_id` = 0 is 20 distinct colors as shown below:
-- TIP: If node 'color_r/g/b' are all 0, then they are (auto) set based on `np_palette_id` and `np_color_id`.
+
+IMPORTANT: If node 'color_r/g/b' are all 0, then they are (auto) set based on `np_palette_id` and `np_color_id`.
 
 | Value | RGB | Color |
 | --- | --- | --- |
