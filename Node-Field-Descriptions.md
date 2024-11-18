@@ -381,9 +381,9 @@ There are multiple cameras available to the user. There is a single root camera 
 
 The coordinate system is designed to be compatible with the Google KML standard for a '<Camera>', not to be confused with '<LookAt>'. For detail see 'Topology & Coordinates' section in this document.
 
-Also see the '<Camera>' specification in the Google KML docs:
+Also see the '<Model>' specification in the Google KML docs:
 
-http://code.google.com/apis/kml/documentation/kmlreference.html
+https://developers.google.com/kml/documentation/kmlreference?csw=1#model
 
 *At this time, all cameras coordinates are relative to the World Origin, which is flat cartesian space, (non-spherical coordinates.) Future updates will allow for attaching a camera to any node. Attaching a camera to a parent with a Sphere topo type would result in polar coordinates.
 
