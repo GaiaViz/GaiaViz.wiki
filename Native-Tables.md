@@ -13,7 +13,7 @@ Animation:
 - [**np_ch-map**](#np_ch-map) - Channel Map wires track data to node attributes.
 - [**np_ch-tracks**](#np_ch-tracks) - Track data (eg. EEG/EKG, GPS, IoT...).
 
-Global attributes:
+User Environment:
 - [**np_globals**](#np_globals) - User settings (GUI layout, OSC ports...)
 - [**np_preset**](#np_preset) - Quick access datasets name and path (1, 2 & 3 key).
 
