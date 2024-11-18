@@ -211,7 +211,7 @@ Stores the path to quickload preset datasets (1, 2 and 3 key).
 ----
 ### np_globals
 
-_ The only thing you need to modify is the last parameter which sets the value!_
+_The only thing you need to modify is the last parameter which sets the value!_
 
 The **np_globals** table stores the user environment, such as the GUI layout and network connections (OSC port/IP).  
 
@@ -234,5 +234,11 @@ Example rows for globals table:
 ...
 4,"np_gl",1,"window_size_xy","ii",0,"","","964,565"
 ...
+16,"np_osc",1,"rx_ip","s",0,"","","127.0.0.1"
+...
+17,"np_osc",1,"rx_port","i",0,"","","8000"
+...
 19,"np_browser",1,"url","s",0,"","","https://gaiaviz.com/docs/id.html?id="
 ```
+TIP: Set the OSC `rx_port` to `0` (zero) to allow multiple instances of the app.
+   - Or set each app instance to use unique ports to avoid conflicts.
