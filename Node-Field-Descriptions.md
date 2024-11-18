@@ -1,16 +1,21 @@
+**_A forest of topological trees with links!_**
+
+The `np_node` table defines the datascape [hyperglyph hierarchy and links](#hyperglyph-hierarchy--links) with their attributes (geometry, color, texture, etc.) and is the ONLY table needed for a datascape. Other (optional) tables provide text tags, track animation and global user settings, overview here:
+
+- [Native Tables - np_node](Native-Tables#np_node) complete list of all fields (and table relationships).
+
+Below is descriptive details on (a subset of) node fields.
+
 ----
 ## **`np_node`** Table Field Constants
 
-- [`type`](#type) - scene node types include camera, glyph, grid or link.
+- [`type`](#type) - scene node types include camera, glyph, grid and link.
 - [`np_topo_id`](#np_topo_id) - glyph's topological space (child coordinate space).
   - Topology and Geometry are not the same and set separately!
 - [`geometry_id`](#np_geometry_id) - shape drawn (hard-coded primitive or 3D model).
 - [`np_palette_id`](#np_palette_id) - color palette used by the node.
   - [`np_color_id`](#np_color_id) - color index within the palette.
 - [`tag_mode`](#tag_mode) - (encoded) text tag display attributes: size, font, box style, hide/show.
-
-Also see:
-- [Native Tables - np_node](Native-Tables#np_node) for complete list of all fields (and overview of table relationships).
 
 ***
 
@@ -212,7 +217,7 @@ The upper 2 bytes (1st word) is the global scale factor (proportional size) of a
 Hint: See the cheatsheet (press '?' key) to manually modify tags.
 
 ----
-### Tree Hierarchy & Links
+### Hyperglyph Hierarchy & Links
 
 _A forest of trees with links!_
 
