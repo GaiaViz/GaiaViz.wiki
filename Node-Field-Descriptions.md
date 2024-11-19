@@ -22,10 +22,10 @@ Below is descriptive details on (a subset of) node fields.
 ### **`type`**
 | id | Node Type | Description |
 | --- | --- | --- |
-| 1 | camera| Camera (default scene has 4 cameras) |
-| 5 | glyph | Glyph objects have geometry and topology |
-| 6 | grid | Grid (either main grid or a subgrid) |
-| 7 | link | Link between two nodes (glyph and/or grid), use `ratio` for thickness |
+| 1 | camera| view 'lookat' (default scene has 4 cameras) |
+| 5 | glyph | element of a hyperglyph (topological tree hierarchy) |
+| 6 | grid | main grid (world) or subgrid (sub-world). |
+| 7 | link | connection between any two nodes (graph 'edge'). |
 
 
 ***
@@ -82,7 +82,6 @@ Below is descriptive details on (a subset of) node fields.
 | 15 | Video | running time-lapse of video sequence (Edge-AI) |
 
 *The grids (topo = plane) and most Z-topo types do NOT affect children size (`scale_x/y/z`). But they DO affect the children's `translate_x/y/z` position. This allows for compacting/expanding the relative position (eg. height) of distributed (root) nodes on a grid or Z-topo type.
-
 
 ***
 
@@ -177,7 +176,7 @@ Simplest method is to save a scene with the desired `tag_mode` and cut-n-paste t
 
 The `tag_mode` sets the active display mode of a node's text tag (size, font, box style and hide/show). It is a hex encoded value stored as int32. In hex, the upper 2 byte word is tag size, 3rd byte is font type, 4th byte (least significant) is box style (upper nibble) and hide/show (lower nibble).
 
-Hint: Convert the `int` to `hex` and vice versa in order to programmatically process it.
+Tip: Convert the `int` to `hex` and vice versa in order to programmatically process it.
 
 | Tag Size | Font Type | Box Style | Show/Hide |
 | --- | --- | --- | --- |
@@ -197,14 +196,14 @@ Examples:
 
 ***
 
-#### Global Tag Scale per Camera
+#### Global Tag Scale Factor
 
-Each camera has a global tag scale factor and scale mode stored in the cam's `tag_mode`:
+Each camera controls a global tag scale factor and scale mode (including hide all):
 
-  - Camera's 'scale_z' is the scene wide size multiplier.
-    - 'Z' key increases the size factor (Shift+Z to decrease).
-  - Camera's 'tag_mode' controls the multiplier mode.
-    - 'Alt+Z' changes mode (see below).
+  - Camera `tag_mode` sets the multiplier mode.
+    - `Alt+Z` changes tag scale mode.
+  - Camera `scale_z` is the global tag size multiplier.
+    - `Z` key increases global tag size factor (`Shift+Z` decreases).
 
 | Camera `tag_mode` (int32) |  Hex (equivelant) | Description  |
 | --- | --- | --- |
