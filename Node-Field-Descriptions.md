@@ -1,4 +1,4 @@
-**_A forest of topological trees with links!_**
+**_Forests of topological trees with links!_**
 
 The `np_node` table defines the datascape [hyperglyph hierarchy and links](#hyperglyph-hierarchy--links) with their attributes (geometry, color, texture, etc.) and is the ONLY table needed for a datascape. Other (optional) tables provide text tags, track animation and global user settings, overview here:
 
@@ -328,7 +328,7 @@ The following table describes the coordinate system for a KML based Sphere in co
   </tr>
 </table>
 
-#### Translate
+### Translate
 
 Position is based on translation, rotation and scale (of the parent.) Root nodes are relative to the global origin. Child node coordinates are relative to (or inherent) there parents position and topo type.
 
@@ -344,7 +344,7 @@ Translational velocity is set by 'translate_rate_x/y/z' and is the delta distanc
 Typically you do not assign a 'translate_rate' to a root-node as it will continue to move until it disappears by leaving the scene boundaries, (at the clipping planes.) However, child nodes will typically limit or wrap there coordinates when boundaries are hit, (depends on parent topo type.)
 
 ----
-#### Rotate
+### Rotate
 
 The **rotate_x/y/z** sets the node orientation with units in degrees. Order of operation is:
 
@@ -391,21 +391,21 @@ https://developers.google.com/kml/documentation/kmlreference?csw=1#model
 *At this time, all cameras coordinates are relative to the World Origin, which is flat cartesian space, (non-spherical coordinates.) Future updates will allow for attaching a camera to any node. Attaching a camera to a parent with a Sphere topo type would result in polar coordinates.
 
 ---
-### Scale
+### `np_scale_x/y/z`
 
-Object size is set by 'scale_x/y/z'. A scale value of 0.5 is equivalent to a 50% reduction, default is 1.0 which results in no change in size. Valid scale values can be very small or large. A negative value results in an inversion of the geometry, including all child nodes of the current node. For uniform scaling the x, y and z values must be identical. Individual axes may have different scale values. This results in non-uniform scaling which causes an object to appear stretched or squished.
+Relative object size is set by `scale_x/y/z`. A scale value of 0.5 is equivalent to a 50% reduction, default is 1.0 which results in no change in size.  Scale is inherited from the parents in the hyperglyph topo tree hierarchy (cumulative and non-uniform).
 
-In general 'scale_rate_x/y/z' is used internally by the application but is not practical if set to a value other then zero.  Otherwise continuos scaling will occur and an object will typically become far too large.
+Valid scale values can be very small or large. An (odd axes) negative value results in an inversion of the geometry (inside-out), including all child nodes of the current node (think inheritance, if you know OOP). Individual axes may have different scale values (non-uniform scaling), which causes an object to appear stretched or squished. For uniform scaling the x, y and z values must be identical (throughout the tree).
 
----
-### Ratio
-
-The 'ratio' sets the inner and outer radius of a torus. Range is between 0.01 and 1.0, where 1.0 is a donut with no hole and 0.01 is a very thin donut. The default ratio is 0.1 which is equivalent to 10% of the outer radius. Nodes attached to a parent of Torus topo type are positioned relative to the surface, so scale and ratio (inner radius) effect the position.
-
-*Ratio may effect other characteristics depending on geometry and topo type.
+In general `scale_rate_x/y/z` is used internally by the application, but is rarely practical if set to a value other then zero.  Otherwise continuos scaling will occur and an object will slowly/quickly become too large or too small, (watch out Alice).
 
 ---
-### Color
+#### `ratio`
+
+The `ratio` sets the inner and outer radius of a torus (and width of a `rod` topo or **`link`** node). Typical range is between 0.01 and 1.0, where 1.0 is a torus with no hole and 0.01 is a very thin ring, (default ratio is 0.1 = 10% of the outer radius).
+
+---
+### `color_r/g/b/a`
 
 `color_r/g/b/a`
 Sets the RGBA of a node and is usually based on the 'color_index' that maps to a palette of colors, default palette has 20 colors, larger index numbers are mapped into the palette range. T
