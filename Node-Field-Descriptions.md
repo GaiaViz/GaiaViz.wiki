@@ -455,7 +455,7 @@ We use the [FreeImage](https://freeimage.sourceforge.io/features.html) library t
 
 Note that _**Legacy support**_ for file loading first scans the `User/_Global_/images` folder for files named mapXXXX.jpg and then loads files (in the same folder) in alphabetical order. It will also load textures when loading a 3D model (as specified in the model file) and any files specified in the (new) **`np_asset`** table.  The root-grid default is `np_texture_id` = 1 corresponding to `map00001.jpg`. All other nodes have a default of `np_texture_id` = 0 (no texture). 
 
-*Note that the max texture dimensions depends on GPU hardware, a typical GPU today (vintage 2024) will support between 4096x4096 to 16384x16384. If the image exceeds the max, then it will be down-scaled. Automatic downscaling also occurs if a lots are loaded (to avoid exceeding GPU RAM).
+*Note that the max texture dimensions depends on GPU hardware, a typical GPU today (vintage 2024) will support between 4096x4096 to 16384x16384. If the image exceeds the max, then it will be down-scaled. Automatic downscaling also occurs if GPU RAM is starting to get full.
 
 Both RGB and RGBA is supported.
 
