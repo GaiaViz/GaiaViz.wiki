@@ -7,6 +7,10 @@ The `np_node` table defines the datascape [hyperglyph hierarchy and links](#hype
 Below is descriptive details on (a subset of) node fields.
 
 ----
+
+- [Hyperglyph Hierarchy & Links](#hyperglyph-hierarchy--links) - A forest of trees with links!
+
+----
 ## **`np_node`** Table Field Constants
 
 - [`type`](#type) - scene node types include camera, glyph, grid and link.
@@ -220,6 +224,11 @@ Hint: See the cheatsheet (press '?' key) to manually modify tags.
 ### Hyperglyph Hierarchy & Links
 
 _A forest of trees with links!_
+
+- `np_node_id` - node identifier (within the table).
+- `type` - camera, glyph, grid or link.
+- `parent_id` - node's parent `np_node_id` (tree hierarchy).
+- `child_id` - link B-end (the A-end is defined by `parent_id`).
 
 Tree hierarchy is defined in the [**np_node**](Native-Tables#np_node) table using the '**parent_id**' field which corresponts to the parents **np_node_id** (**primary key**) in the first column. 
 
