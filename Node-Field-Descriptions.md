@@ -255,7 +255,11 @@ Note that the **branch_level** is automatically set during the import process. W
 ----
 ### Coordinates
 
-- Also see [Topo Coordinates](Topo-Coordinates) for detailed description!
+Related docs:
+- [Topo Coordinates](Topo-Coordinates) for detailed description!
+
+Also see:
+- [KML `<Model>`](https://developers.google.com/kml/documentation/kmlreference?csw=1#model) - specification in the Google KML docs.
 
 The following table describes the coordinate system for a KML based Sphere in comparison to a Torus. The range for the two are the same, except for translate_y where the Torus has a range of -180 to 180 latitude vs KML -90 to +90 deg. Cube and Grid topo coordinates are the same as a Torus. Latitude values greater then +/- 90 degrees are wrapped onto the Sphere, (causes upside down object.) For detail see 'Topologies & Coordinates' section.
 
@@ -381,7 +385,7 @@ There are multiple cameras available to the user. There is a single root camera 
 
 The coordinate system is designed to be compatible with the Google KML standard for a '<Camera>', not to be confused with '<LookAt>'. For detail see 'Topology & Coordinates' section in this document.
 
-Also see the '<Model>' specification in the Google KML docs:
+Also see the `<Model>` specification in the Google KML docs:
 
 https://developers.google.com/kml/documentation/kmlreference?csw=1#model
 
@@ -443,23 +447,17 @@ A single channel can map multiple tracks to a single node. In example, move a no
 *Tip: You can load an image sequence and play it back by creating an **np_track** table with the **texture_id** sequence and assign it to a node with **np_ch_input** defined in the **np_ch** table.
 
 ----
-### Texture Maps
+### `np_texture_id`
 
-`np_texture_id`
+The `np_texture_id` specifies which texture map to apply to an object. The **`np_asset`** table maps the  `np_texture_id` to the image source (file, IO video input, etc...). 
 
-Specifies which texture map to apply. When texture_id = 0 the texture map is disabled, zero is the default for most objects. The root-grid has a default texture_id = 1 that is loaded from 'map00001.jpg'. For detail see 'File - Texture Maps' section.
+We use the [FreeImage](https://freeimage.sourceforge.io/features.html) library to load textures, which supports a large variety of image formats. 
 
-We use the [FreeImage](http://freeimage.sourceforge.net) library to load textures, which [supports a large variety of image formats](http://freeimage.sourceforge.net/features.html). The file loading routine first scans the folder 'usr/images' for files named mapXXXX.jpg and then loads files (in the same folder) with any other name. It will also load textures when loading a 3D model (as specified in the model file) and any files specified in a '**np_texture**' table.
+Note that _**Legacy support**_ for file loading first scans the `User/_Global_/images` folder for files named mapXXXX.jpg and then loads files (in the same folder) in alphabetical order. It will also load textures when loading a 3D model (as specified in the model file) and any files specified in the (new) **`np_asset`** table.  The root-grid default is `np_texture_id` = 1 corresponding to `map00001.jpg`. All other nodes have a default of `np_texture_id` = 0 (no texture). 
 
-Textures are automatically loaded from the '../usr/image' folder at launch and may cause a significant delay if they are numerous and/or large.
+*Note that the max texture dimensions depends on GPU hardware, a typical GPU today (vintage 2024) will support between 4096x4096 to 16384x16384. If the image exceeds the max, then it will be down-scaled. Automatic downscaling also occurs if a lots are loaded (to avoid exceeding GPU RAM).
 
-By default the main grid has a default np_texture_id = 1, which corresponds to 'map00001.jpg'.
-
-The GPU memory determines the total size of the textures loaded.  Maximum texture size depends on GPU hardware, however the user does not need to be concerned as the loading routine will down-convert large textures (if required by the hardware.)  A typical GPU today will support a maximum size between 4096x4096 to 16384x16384.  Power of 2 sizes are also no longer required in most hardware, the texture loader will handle any necessary scaling.  
-
-All textures are converted to 8-bits per channel.  Both RGB and RGBA with alpha channel is supported.
-
-
+Both RGB and RGBA is supported.
 
 ----
 TODO: Add docs for `np_globals` and `np_ch-map` field values.
