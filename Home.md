@@ -1,7 +1,7 @@
 ## Welcome to the GaiaViz wiki!
 
-- ### [User Commands - Load, Save, Edit & Create](User-Commands)
-- ### [Native Tables - Scenegraph of nodes with tags](Native-Tables)
+- ### [User Commands](User-Commands) - Load, Save, Edit & Create.
+- ### [Native Tables](Native-Tables) - Scenegraph of nodes with tags.
   - [CSV Conventions](CSV-Conventions)
   - [Text Tags](Text-Tags)
   
@@ -9,9 +9,9 @@
 ----
 ----
 ----
-### The links below are Under Construction!
+--- The links below are Under Construction! (not yet migrated ;) ---
 
-## Key Features
+Key Features
 
 - **3D** [**Hyperglyphs**](Hyperglyphs) transform any type of information into a [**cognitive-friendly datascape**](NPE#neurocosmology).
 - The [**Neural Physics Engine™**](NPE) provides a [**bio-friendly interface**](NPE#biocybernetics) to the [**Analytical Engine**](https://en.wikipedia.org/wiki/Analytical_Engine).
