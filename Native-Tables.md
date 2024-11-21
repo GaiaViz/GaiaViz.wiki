@@ -20,7 +20,7 @@ User Environment:
 Related docs:
 - [**CSV Format**](CSV-Conventions) - native CSV file syntax!!!!
 - [**Datascape Folders**](Datascape-Folders) - file organization of CSV tables, images, 3D models, etc.
-- [**Node Field Descriptions**](Node-Field-Constants) -  descriptive detail on `np_node` field attributes.
+- [**Node Field Descriptions**](Node-Field-Descriptions) -  descriptive detail on `np_node` field attributes.
 
 ----
 ## Overview
@@ -51,7 +51,7 @@ Links have two ends, the A-end is defined by `parent_id` and the B-end is define
 The table read process is agnostic to record order. Orphan nodes (child nodes that precede their parent) are sorted and attached after reading the entire file (or discarded if no parent exists).
 
 Also see:
-- [Node Field Descriptions](Node-Field-Constants) ellaborates on specific field values: `type`, `np_topo_id`, `np_color_id`, etc.
+- [Node Field Descriptions](Node-Field-Descriptions) ellaborates on specific field values: `type`, `np_topo_id`, `np_color_id`, etc.
 
 | field_name | type | description |
 | ----- | ---- | :---------- |
