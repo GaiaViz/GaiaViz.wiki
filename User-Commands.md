@@ -13,7 +13,6 @@
   - [Move, Rotate or Scale Objects](User-Commands#move-rotate-or-scale-objects)
   - [Topology & Geometry](User-Commands#topology--geometry)
   - [Texture, Color & Transparency](User-Commands#texture-color--transparency)
-  - [Load & Save Files](User-Commands#load--save-files)
   - [EZ Viz - FileViz, ImageViz...](User-Commands#built-in-visualizations)
   - [Animation](User-Commands#animation---channels--tracks)
 - [**GUI Consoles**](User-Commands#gui-consoles)
