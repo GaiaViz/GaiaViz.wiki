@@ -206,7 +206,14 @@ Tracks location of assets (file name and path) and maps them to node table ident
 ----
 ### **`np_preset`**
 
-Stores the path to quickload preset datasets (1, 2 and 3 key).
+Stores the location of the quickload datasets (1, 2 or 3 key).
+- For keyboard usage see: [Load & Save](User-Commands#load--save)
+
+| Field | Type | Range | Description |
+| ----- | ---- | ----- | :---------- |
+| np_preset_id | int | 1-3 | Preset key number |
+| name | UTF-8 | 0-260 chars | Dataset name |
+| path | UTF-8 | 0-260 chars | Dataset base path |
 
 ----
 ### np_globals
