@@ -32,30 +32,31 @@ We use **CSV** (Comma Separated Values) files to load and save our datascapes. Y
   - Number columns should **ONLY** have numbers (or nothing at all).
     - `42,3.14,0.0,0,,,,,88`
       - Empty values `,,` are treated as zero.
-      - Non-numeric characters are NOT allowed, such as `nan` or similar!
+      - Non-decimal characters are NOT allowed, (eg. `nan` or `inf`).
+        - NO scientific notation, (eg. `2e-06`).
   - Numbers should NOT be quoted.
   - Most of our numbers are single precision **32bit** (signed) **int** or **float**.
-  - Some exceptions include color components (**8bit**) and **record_id** (**64bit**).
+  - Some exceptions include color components (**8bit**) and `record_id` (**64bit**).
 
 - UTF-8 encoding:
   - Can also use plain ASCII, which is directly compatible.
   - Our Text Tags have partial support for other languages.
 
 - First **row** is the field names.
-- First **cell** (upper-left) is the '**id**' column (and table name), ie: **np_node_id**.
+- First **cell** (upper-left) is the '**id**' column (and table name), eg. `np_node_id`
 - The first **record** (data) starts on the 2nd row.
   - For convienance, we often start with a null record (unused by scene) to show default values.
 - Each row is terminated with a **CRLF** line-ending*, including the last row!
 
-*Reading is tolerant to different line endings CRLF(MSW), CR(OSX) and LF(Linux). We write using CRLF.
+*Reading is tolerant to different line endings CRLF (MSW), CR (OSX) and LF (Linux). We write using CRLF.
 
 ----
 ### Python - CSV Writing
 
 - Explicitly format the field types:
   - Ascert double quotes around strings.
-  - Ascert floats are floats and that integers are integers (42 is an integer, 42.0 is a float).
-    - Do NOT allow non-numeric values in a numbers column (eg. `nan` or `inf`).
+  - Ascert floats are floats and that integers are integers (`42` is an integer, `42.0` is a float).
+    - Do NOT allow non-numeric values in a numbers column (eg. `nan` or `inf` or `2e-06`).
     - Empty value (nothing at all) in a field is okay.
 
 ----
