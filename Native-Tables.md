@@ -70,11 +70,11 @@ Also see:
 | **np_palette_id_alt** | int | Alternate `np_palette_id`, (eg. grid lines color). |
 | **np_color_id_alt** | int | Alternate `np_color_id`, (eg. grid lines color). |
 | **aux_a_x** | float | Node `type` specific data, used for grid spacing. |
-| **aux_a_y** | float | Node `type` specific ddata, used for grid spacing. |
-| **aux_a_z** | float | Node `type` specific ddata, used for grid spacing. |
-| **aux_b_x** | float | Node `type` specific ddata. |
-| **aux_b_y** | float | Node `type` specific ddata. |
-| **aux_b_z** | float | Node `type` specific ddata. |
+| **aux_a_y** | float | Node `type` specific data, used for grid spacing. |
+| **aux_a_z** | float | Node `type` specific data, used for grid spacing. |
+| **aux_b_x** | float | Node `type` specific data. |
+| **aux_b_y** | float | Node `type` specific data. |
+| **aux_b_z** | float | Node `type` specific data. |
 | **color_alpha_alt** | ubyte | Alternate color alpha value, (eg. grid lines). |
 | **rotate_vec_x** | float | Reserved. |
 | **rotate_vec_y** | float | Reserved. |
