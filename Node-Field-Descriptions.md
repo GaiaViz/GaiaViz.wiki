@@ -8,18 +8,47 @@ Below is descriptive details on (a subset of) node fields.
 
 ----
 
-- [Hyperglyph Hierarchy & Links](#hyperglyph-hierarchy--links) - A forest of trees with links!
+### [Hyperglyph Hierarchy & Links](#hyperglyph-hierarchy--links) - trees with links!
+  - [`np_node_id`](#) - Unique node identifier (within the session, see `record_id` for persistent identifier).
+  - [`parent_id`](#) - Specifies the `np_node_id` of the parent that the node is attached to (A-end for links).
+  - [`child_id`](#) - Specifies the `np_node_id` of the B-end of a link, otherwise 0.
 
 ----
-## **`np_node`** Table Field Constants
+### **`np_node`** Table Field Constants
 
 - [`type`](#type) - scene node types include camera, glyph, grid and link.
+
+### [Coordinates](`#coordinates`)
+- [`translate_x/y/z`](`#translate`) - 
+  - [`glyph Position`](`#glyph-position`) - 
+  - [`camera Position`](`#camera-position`) - 
+- [`rotate_x/y/z`](`rotate`) - 
+- [`scale_x/y/z`](`np_scale_xyz`) - 
+  - [`ratio`](`ratio`) - 
 - [`np_topo_id`](#np_topo_id) - glyph's topological space (child coordinate space).
   - Topology and Geometry are not the same and set separately!
+
 - [`geometry_id`](#np_geometry_id) - shape drawn (hard-coded primitive or 3D model).
+
+
+### [Channel & Tracks](#channels--tracks) - 
+  - [`np_ch_in_id`](``) - 
+  - [`np_ch_out_id`](``) - 
+
+### Color and Texture
 - [`np_palette_id`](#np_palette_id) - color palette used by the node.
   - [`np_color_id`](#np_color_id) - color index within the palette.
-- [`tag_mode`](#tag_mode) - (encoded) text tag display attributes: size, font, box style, hide/show.
+- [`np_texture_id`](`np_texture_id`) - 
+
+----
+### [Auxillary Attributes](#auxillary-attributes) - specific to node `type` and/or `topo`
+  - [`aux_a_x/y/z`](#auxillary-attributes) - grid spacing, spiral topo params.
+  - [`aux_b_x/y/z`](#auxillary-attributes) - spiral topo params.
+
+----
+### [Text Tags](#text-tags) - 
+  - [`tag_id`](#tag_id) - 
+  - [`tag_mode`](#tag_mode) - (encoded) text tag display attributes: size, font, box style, hide/show.
 
 ***
 
@@ -236,7 +265,7 @@ Links have two ends, the A-end is defined by **parent_id** and the B-end is defi
 
 The table read process is agnostic to record order. Orphan nodes (child nodes that precede their parent) are sorted and attached after reading the entire file (or discarded if no parent exists).
 
-#### np_node_id
+#### `np_node_id`
 
 The **np_node_id** field is used to build the topo tree hierarchy and is unique within the table (and scene). 
 
@@ -244,11 +273,11 @@ In general, (most) nodes create a new object on import and are re-assigned ID's.
 
 Note that if you save a file, then read it back in, delete and/or add some nodes, then re-save, you will get a different set of IDs. To keep track of nodes over multiple sessions, use **record_id** (with **np_table_id**). 
 
-`parent_id`
+#### `parent_id`
 
 The parent ID determines the tree hierarchy.  Root-Nodes are set to zero, all child nodes must specify the 'parent_id', which is the only parameter used to build the hierarchy.
 
-`child_id`
+#### `child_id`
 
 The **child_id** has two uses:
  - It specifies which branch was last traversed (for user navigation behavior).
@@ -411,7 +440,7 @@ In general `scale_rate_x/y/z` is used internally by the application, but is rare
 ---
 #### `ratio`
 
-The `ratio` sets the inner and outer radius of a torus (and width of a `rod` topo or **`link`** node). Typical range is between 0.01 and 1.0, where 1.0 is a torus with no hole and 0.01 is a very thin ring, (default ratio is 0.1 = 10% of the outer radius).
+The `ratio` sets the inner and outer radius of a torus (and width of a `rod` topo or **`link`** node). Typical range is between 0.01 and 1.0, where 1.0 is a torus without the donut hole and 0.01 is a very thin ring, (default ratio is 0.1 = 10% of the outer radius).
 
 ---
 ### `color_r/g/b/a`
