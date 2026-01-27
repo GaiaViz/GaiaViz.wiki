@@ -188,7 +188,10 @@ Hint: can also **L/R-click** on GUI indicator to change modes with (2D) mouse or
 ----
 ## [Keyboard - Game Mode](Tools#keyboard-game-mode)
 
-Note: Numbers, -, =, etc apply to the main keyboard, not the number pad.
+<img width="1216" height="760" alt="GaiaViz Cheat-Sheet" src="https://github.com/user-attachments/assets/b2c4c297-5852-4eb7-99ea-e4e9290a0703" />
+
+> [!Note]
+> Numbers, -, =, etc apply to the main keyboard, not the number pad.
 
 A useful 'bug' is to change selection to another object (TAB, New, etc..)
 and do this while performing a rotation, it will continue to rotate, also
