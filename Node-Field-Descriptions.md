@@ -120,13 +120,17 @@ Below is descriptive details on (a subset of) node fields.
 
 ### **`np_palette_id`**
 
+<img width="608" height="540" alt="GaiaViz-Color palettes" src="https://github.com/user-attachments/assets/1bf1b16c-0b59-4a8c-b537-10bb002caffb" />
+
 - Press '7' key to see a viz of all palettes.
 - The first two palettes (`np_palette_id` = 0 and it's inverse id = 1) are a set of 20 distinct colors.
 - All other palettes are smooth gradients with a `np_color_id ` range of 0-127.
-  - Most gradients are simple (eg. blue to green), except the 'rainbow heatmap'.
+  - Most gradients are simply 2 colors (eg. blue to green), except the 'rainbow heatmap'.
 - Inverted is the same RGB values subtracted from 255.
   - eg. Red (RGB) = `255,0,0` inverse is `0,255,255`.
-- Note that (transparency) `color_a` alpha is not affected by `np_palette_id` nor `np_color_id`.
+
+> [!Note]
+> that (transparency) `color_a` alpha is not affected by `np_palette_id` nor `np_color_id`.
 
 | Value | Range | Description |
 | --- | --- | --- |
